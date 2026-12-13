@@ -1,0 +1,95 @@
+{
+  "timestamp_utc": "2026-12-12T19:18:15.327259+00:00",
+  "source_type": "reproducible synthetic data",
+  "source_path": "data/business_sales.csv",
+  "generator_path": "python/generate_data.py",
+  "generator_sha256": "1084d4def77a24e1a1684d74ea836c0f1853d2690709aee6ce346b68e3a79e77",
+  "dataset_sha256": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+  "file_size_bytes": 1861739,
+  "rows": 12000,
+  "columns": 19,
+  "column_names": [
+    "order_id",
+    "order_date",
+    "customer_id",
+    "customer_segment",
+    "product_id",
+    "product_name",
+    "product_category",
+    "region",
+    "sales_channel",
+    "quantity",
+    "unit_price_inr",
+    "unit_cost_inr",
+    "discount_pct",
+    "order_status",
+    "gross_sales_inr",
+    "discount_amount_inr",
+    "net_sales_inr",
+    "total_cost_inr",
+    "gross_profit_inr"
+  ],
+  "unique_customers": 800,
+  "unique_products": 30,
+  "start_date": "2025-01-01",
+  "end_date": "2026-11-30",
+  "distributions": {
+    "region": {
+      "West": 3242,
+      "South": 2800,
+      "North": 2641,
+      "Central": 1713,
+      "East": 1604
+    },
+    "customer_segment": {
+      "Retail": 4544,
+      "Small Business": 3082,
+      "Wholesale": 2525,
+      "Corporate": 1849
+    },
+    "product_category": {
+      "Electronics": 2446,
+      "Office Supplies": 2425,
+      "Personal Care": 2388,
+      "Home and Kitchen": 2384,
+      "Industrial Supplies": 2357
+    },
+    "sales_channel": {
+      "Online": 3826,
+      "Distributor": 3404,
+      "Direct Sales": 2637,
+      "Retail Store": 2133
+    },
+    "order_status": {
+      "Completed": 10812,
+      "Cancelled": 720,
+      "Returned": 468
+    }
+  },
+  "checks": {
+    "Dependency freeze verified": true,
+    "Dataset generator exists": true,
+    "Official CSV generated": true,
+    "Expected row count": true,
+    "Expected column count": true,
+    "Expected source column names and order": true,
+    "Unique order identifiers": true,
+    "Expected customer count": true,
+    "Expected product count": true,
+    "Expected start date": true,
+    "Expected end date": true,
+    "Expected region count": true,
+    "Expected customer segment count": true,
+    "Expected product category count": true,
+    "Expected sales channel count": true,
+    "Expected order status values": true,
+    "All dimension distributions reconcile": true,
+    "Repeated dataset generation is identical": true,
+    "Official dataset remains unchanged": true
+  },
+  "passed": 19,
+  "total": 19,
+  "status": "PASS",
+  "scope": "Phase 1 preliminary dataset preparation",
+  "analytical_dataset_frozen": false
+}

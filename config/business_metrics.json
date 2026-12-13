@@ -1,0 +1,873 @@
+{
+  "status": "verified",
+  "version": "1.0",
+  "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+  "business_policy": {
+    "sales_and_profit_status": "Completed",
+    "all_statuses": [
+      "Completed",
+      "Cancelled",
+      "Returned"
+    ],
+    "returned_and_cancelled": "Retain order-level values for operational analysis; exclude from completed sales and profit.",
+    "revenue_definition": "Completed net sales after discounts; educational revenue proxy, not accounting recognition or refund ledger.",
+    "currency_storage": "integer paise",
+    "currency_display": "INR = paise / 100; round final ratios to two decimals half-up",
+    "empty_additive_metric": "0 for a valid in-coverage slice with no qualifying rows",
+    "undefined_ratio": "null when denominator is zero; profit contribution also null if total profit is negative",
+    "non_additive": "Do not sum distinct counts, averages, rates or percentages across overlapping groups."
+  },
+  "time_policy": {
+    "snapshot_date": "2026-11-30",
+    "coverage_start": "2025-01-01",
+    "coverage_end": "2026-11-30",
+    "timezone": "not applicable to date-only data",
+    "default_period": "all available dates",
+    "calendar_year_start_month": 1,
+    "financial_year_start_month": 4,
+    "examples": {
+      "this_month": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "last_month": [
+        "2026-10-01",
+        "2026-10-31"
+      ],
+      "previous_quarter": [
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      "this_year_ytd": [
+        "2026-01-01",
+        "2026-11-30"
+      ],
+      "previous_calendar_year": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "comparable_prior_ytd": [
+        "2025-01-01",
+        "2025-11-30"
+      ],
+      "last_financial_year": [
+        "2025-04-01",
+        "2026-03-31"
+      ]
+    },
+    "rules": [
+      "Use inclusive date bounds and show resolved dates.",
+      "Never silently extend outside data coverage.",
+      "Compare equivalent complete periods or matched elapsed portions; disclose partial periods.",
+      "Growth defaults to year-over-year for a specified period; ask if comparison basis is ambiguous.",
+      "Ask for clarification if financial year versus calendar year materially affects the answer.",
+      "Missing/unavailable comparison periods are undefined, not zero."
+    ]
+  },
+  "metrics": [
+    {
+      "metric_id": "total_orders",
+      "metric_name": "Total orders",
+      "aliases": [
+        "orders",
+        "order count"
+      ],
+      "definition": "Unique orders across all statuses.",
+      "formula": "COUNT(DISTINCT order_id)",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.order_id"
+      ],
+      "included_statuses": [
+        "Completed",
+        "Cancelled",
+        "Returned"
+      ],
+      "excluded_statuses": [],
+      "denominator": null,
+      "unit": "orders",
+      "null_handling": "Return 0 for a valid empty slice.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "completed_orders",
+      "metric_name": "Completed orders",
+      "aliases": [
+        "successful orders"
+      ],
+      "definition": "Orders with Completed status.",
+      "formula": "COUNT(DISTINCT order_id) after Completed filter",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.order_id",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": null,
+      "unit": "orders",
+      "null_handling": "Return 0 for a valid empty slice.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "completed_net_sales",
+      "metric_name": "Completed net sales",
+      "aliases": [
+        "sales",
+        "revenue",
+        "net sales",
+        "total sales"
+      ],
+      "definition": "Completed order value after discounts.",
+      "formula": "SUM(net_sales_paise)/100 after Completed filter",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.net_sales_paise",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": null,
+      "unit": "INR",
+      "null_handling": "Return 0 for a valid empty slice.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "gross_profit",
+      "metric_name": "Gross profit",
+      "aliases": [
+        "profit",
+        "gross profit"
+      ],
+      "definition": "Completed net sales minus product costs, before overhead or tax.",
+      "formula": "SUM(gross_profit_paise)/100 after Completed filter",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.gross_profit_paise",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": null,
+      "unit": "INR",
+      "null_handling": "Return 0 for a valid empty slice.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "gross_margin_pct",
+      "metric_name": "Gross margin",
+      "aliases": [
+        "profit margin",
+        "gross margin"
+      ],
+      "definition": "Weighted completed gross profit relative to completed net sales.",
+      "formula": "100*SUM(gross_profit_paise)/SUM(net_sales_paise)",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.gross_profit_paise",
+        "fact_orders.net_sales_paise",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": "Completed net sales in paise",
+      "unit": "percent",
+      "null_handling": "Return null for zero denominator.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "average_order_value",
+      "metric_name": "Average order value",
+      "aliases": [
+        "AOV",
+        "average order value"
+      ],
+      "definition": "Completed net sales per completed order.",
+      "formula": "SUM(net_sales_paise)/(100*COUNT(DISTINCT order_id))",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.net_sales_paise",
+        "fact_orders.order_id",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": "Completed orders",
+      "unit": "INR",
+      "null_handling": "Return null for zero denominator.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "total_units_sold",
+      "metric_name": "Total units sold",
+      "aliases": [
+        "units sold",
+        "sales quantity"
+      ],
+      "definition": "Units from completed orders.",
+      "formula": "SUM(quantity) after Completed filter",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.quantity",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": null,
+      "unit": "units",
+      "null_handling": "Return 0 for a valid empty slice.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "cancellation_rate_pct",
+      "metric_name": "Cancellation rate",
+      "aliases": [
+        "cancellation rate"
+      ],
+      "definition": "Share of all orders that were cancelled.",
+      "formula": "100*cancelled_count/all_order_count",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.order_id",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed",
+        "Cancelled",
+        "Returned"
+      ],
+      "excluded_statuses": [],
+      "denominator": "All orders in scope",
+      "unit": "percent",
+      "null_handling": "Return null for zero denominator.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "return_rate_pct",
+      "metric_name": "Return rate",
+      "aliases": [
+        "return rate"
+      ],
+      "definition": "Returned share among completed plus returned orders.",
+      "formula": "100*returned_count/(completed_count+returned_count)",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.order_id",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed",
+        "Returned"
+      ],
+      "excluded_statuses": [
+        "Cancelled"
+      ],
+      "denominator": "Completed + returned orders in scope",
+      "unit": "percent",
+      "null_handling": "Return null for zero denominator.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "active_customers",
+      "metric_name": "Active customers",
+      "aliases": [
+        "active customer count"
+      ],
+      "definition": "Distinct customers with at least one completed order in scope.",
+      "formula": "COUNT(DISTINCT customer_id) after Completed filter",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.customer_id",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": null,
+      "unit": "customers",
+      "null_handling": "Return 0 for a valid empty slice.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "repeat_customer_rate_pct",
+      "metric_name": "Repeat customer rate",
+      "aliases": [
+        "repeat rate",
+        "repeat customer rate"
+      ],
+      "definition": "Customers with at least two completed orders within the same slice divided by active customers.",
+      "formula": "100*COUNT(customers with completed_order_count>=2)/COUNT(active_customers)",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.customer_id",
+        "fact_orders.order_id",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": "Distinct active customers within identical period and filters",
+      "unit": "percent",
+      "null_handling": "Return null for zero denominator.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "sales_growth_pct",
+      "metric_name": "Sales growth",
+      "aliases": [
+        "sales growth",
+        "revenue growth"
+      ],
+      "definition": "Completed sales change against an equivalent prior period.",
+      "formula": "100*(current_net_sales_paise-prior_net_sales_paise)/prior_net_sales_paise",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.net_sales_paise",
+        "fact_orders.order_date",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": "Completed net sales of comparable prior period",
+      "unit": "percent",
+      "null_handling": "Return null for absent, uncovered or zero prior period; require equivalent date windows.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "regional_sales_contribution_pct",
+      "metric_name": "Regional sales contribution",
+      "aliases": [
+        "regional sales share",
+        "region contribution"
+      ],
+      "definition": "Share of completed net sales from one region within the selected non-region scope.",
+      "formula": "100*regional_net_sales_paise/all_regions_net_sales_paise",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.net_sales_paise",
+        "fact_orders.region",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": "All regions with the same non-region filters and dates",
+      "unit": "percent",
+      "null_handling": "Return null for zero denominator.",
+      "supported_dimensions": [
+        "order_date",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "product_profit_contribution_pct",
+      "metric_name": "Product profit contribution",
+      "aliases": [
+        "product profit share",
+        "profit contribution"
+      ],
+      "definition": "Share of aggregate completed gross profit from one product. Negative product contributions may occur.",
+      "formula": "100*product_gross_profit_paise/all_products_gross_profit_paise",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.gross_profit_paise",
+        "fact_orders.product_id",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": "All products with same non-product filters and dates; remove product identity/name/category restrictions",
+      "unit": "percent",
+      "null_handling": "Return null when total gross profit is zero or negative.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    },
+    {
+      "metric_id": "weighted_discount_rate_pct",
+      "metric_name": "Weighted discount rate",
+      "aliases": [
+        "discount rate",
+        "weighted discount"
+      ],
+      "definition": "Completed discount amount as a share of completed gross sales.",
+      "formula": "100*SUM(discount_amount_paise)/SUM(gross_sales_paise)",
+      "required_tables": [
+        "fact_orders"
+      ],
+      "required_columns": [
+        "fact_orders.discount_amount_paise",
+        "fact_orders.gross_sales_paise",
+        "fact_orders.order_status"
+      ],
+      "included_statuses": [
+        "Completed"
+      ],
+      "excluded_statuses": [
+        "Cancelled",
+        "Returned"
+      ],
+      "denominator": "Completed gross sales in paise",
+      "unit": "percent",
+      "null_handling": "Return null for zero denominator.",
+      "supported_dimensions": [
+        "order_date",
+        "region",
+        "sales_channel",
+        "customer_segment",
+        "product_id",
+        "product_name",
+        "product_category",
+        "customer_id",
+        "discount_pct"
+      ],
+      "dimension_columns": {
+        "order_date": "fact_orders.order_date",
+        "region": "fact_orders.region",
+        "sales_channel": "fact_orders.sales_channel",
+        "customer_segment": "dim_customers.customer_segment",
+        "product_id": "fact_orders.product_id",
+        "product_name": "dim_products.product_name",
+        "product_category": "dim_products.product_category",
+        "customer_id": "fact_orders.customer_id",
+        "discount_pct": "fact_orders.discount_pct"
+      },
+      "dimension_join_paths": {
+        "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+        "product_name": "fact_orders.product_id = dim_products.product_id",
+        "product_category": "fact_orders.product_id = dim_products.product_id"
+      }
+    }
+  ]
+}

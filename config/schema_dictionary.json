@@ -1,0 +1,383 @@
+{
+  "status": "verified",
+  "dialect": "sqlite",
+  "database_path": "database/business_analytics.db",
+  "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+  "currency_storage": "integer_paise",
+  "tables": {
+    "dim_customers": {
+      "grain": "one customer",
+      "row_count": 800,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": true,
+          "description": "Pseudonymous customer identifier.",
+          "unit": null
+        },
+        {
+          "name": "customer_segment",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Stable customer business segment.",
+          "unit": null,
+          "allowed_values": [
+            "Corporate",
+            "Retail",
+            "Small Business",
+            "Wholesale"
+          ]
+        }
+      ],
+      "primary_key": [
+        "customer_id"
+      ],
+      "foreign_keys": []
+    },
+    "dim_products": {
+      "grain": "one product",
+      "row_count": 30,
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": true,
+          "description": "Unique product identifier.",
+          "unit": null
+        },
+        {
+          "name": "product_name",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Unique descriptive product name.",
+          "unit": null,
+          "allowed_values": [
+            "Binder Pack",
+            "Body Lotion",
+            "Cleaning Kit",
+            "Cookware Set",
+            "Desk Organizer",
+            "Fastener Pack",
+            "Grooming Kit",
+            "Hand Wash",
+            "Headset",
+            "Keyboard",
+            "Label Roll",
+            "Lunch Box",
+            "Measuring Tape",
+            "Monitor",
+            "Notebook Pack",
+            "Paper Ream",
+            "Pen Set",
+            "Power Bank",
+            "Safety Gloves",
+            "Safety Goggles",
+            "Serving Tray",
+            "Shampoo Pack",
+            "Soap Pack",
+            "Storage Box",
+            "Tool Kit",
+            "Travel Kit",
+            "USB Hub",
+            "Water Bottle",
+            "Wireless Mouse",
+            "Work Light"
+          ]
+        },
+        {
+          "name": "product_category",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Stable product category.",
+          "unit": null,
+          "allowed_values": [
+            "Electronics",
+            "Home and Kitchen",
+            "Industrial Supplies",
+            "Office Supplies",
+            "Personal Care"
+          ]
+        }
+      ],
+      "primary_key": [
+        "product_id"
+      ],
+      "foreign_keys": []
+    },
+    "fact_orders": {
+      "grain": "one unique order for one product",
+      "row_count": 12000,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": true,
+          "description": "Unique order identifier; one row per order.",
+          "unit": null
+        },
+        {
+          "name": "order_date",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Order date, ISO YYYY-MM-DD; no time component.",
+          "unit": null
+        },
+        {
+          "name": "customer_id",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Pseudonymous customer identifier.",
+          "unit": null
+        },
+        {
+          "name": "product_id",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Unique product identifier.",
+          "unit": null
+        },
+        {
+          "name": "region",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Transaction sales region, not a customer home address.",
+          "unit": null,
+          "allowed_values": [
+            "Central",
+            "East",
+            "North",
+            "South",
+            "West"
+          ]
+        },
+        {
+          "name": "sales_channel",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Transaction sales channel.",
+          "unit": null,
+          "allowed_values": [
+            "Direct Sales",
+            "Distributor",
+            "Online",
+            "Retail Store"
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Ordered units; positive integer.",
+          "unit": "units"
+        },
+        {
+          "name": "unit_price_paise",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Transaction selling price per unit before discounts.",
+          "unit": "paise"
+        },
+        {
+          "name": "unit_cost_paise",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Transaction product cost per unit.",
+          "unit": "paise"
+        },
+        {
+          "name": "discount_pct",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Integer discount percentage, e.g. 15 means 15 percent.",
+          "unit": "percent",
+          "allowed_values": [
+            0,
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            35
+          ]
+        },
+        {
+          "name": "order_status",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Final recorded order status; all three statuses retained.",
+          "unit": null,
+          "allowed_values": [
+            "Cancelled",
+            "Completed",
+            "Returned"
+          ]
+        },
+        {
+          "name": "gross_sales_paise",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Quantity multiplied by unit price before discount.",
+          "unit": "paise"
+        },
+        {
+          "name": "discount_amount_paise",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Gross sales times discount percent, rounded half-up to paise.",
+          "unit": "paise"
+        },
+        {
+          "name": "net_sales_paise",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Gross sales minus discount; order value, not necessarily realized sales.",
+          "unit": "paise"
+        },
+        {
+          "name": "total_cost_paise",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Quantity multiplied by unit cost.",
+          "unit": "paise"
+        },
+        {
+          "name": "gross_profit_paise",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key": false,
+          "description": "Net sales minus total product cost; may be negative.",
+          "unit": "paise"
+        }
+      ],
+      "primary_key": [
+        "order_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "product_id",
+          "references_table": "dim_products",
+          "references_column": "product_id"
+        },
+        {
+          "column": "customer_id",
+          "references_table": "dim_customers",
+          "references_column": "customer_id"
+        }
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "from": "fact_orders.customer_id",
+      "to": "dim_customers.customer_id",
+      "cardinality": "many-to-one"
+    },
+    {
+      "from": "fact_orders.product_id",
+      "to": "dim_products.product_id",
+      "cardinality": "many-to-one"
+    }
+  ],
+  "dimension_columns": {
+    "order_date": "fact_orders.order_date",
+    "region": "fact_orders.region",
+    "sales_channel": "fact_orders.sales_channel",
+    "customer_segment": "dim_customers.customer_segment",
+    "product_id": "fact_orders.product_id",
+    "product_name": "dim_products.product_name",
+    "product_category": "dim_products.product_category",
+    "customer_id": "fact_orders.customer_id",
+    "discount_pct": "fact_orders.discount_pct"
+  },
+  "data_coverage": {
+    "snapshot_date": "2026-11-30",
+    "coverage_start": "2025-01-01",
+    "coverage_end": "2026-11-30",
+    "timezone": "not applicable to date-only data",
+    "default_period": "all available dates",
+    "calendar_year_start_month": 1,
+    "financial_year_start_month": 4,
+    "examples": {
+      "this_month": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "last_month": [
+        "2026-10-01",
+        "2026-10-31"
+      ],
+      "previous_quarter": [
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      "this_year_ytd": [
+        "2026-01-01",
+        "2026-11-30"
+      ],
+      "previous_calendar_year": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "comparable_prior_ytd": [
+        "2025-01-01",
+        "2025-11-30"
+      ],
+      "last_financial_year": [
+        "2025-04-01",
+        "2026-03-31"
+      ]
+    },
+    "rules": [
+      "Use inclusive date bounds and show resolved dates.",
+      "Never silently extend outside data coverage.",
+      "Compare equivalent complete periods or matched elapsed portions; disclose partial periods.",
+      "Growth defaults to year-over-year for a specified period; ask if comparison basis is ambiguous.",
+      "Ask for clarification if financial year versus calendar year materially affects the answer.",
+      "Missing/unavailable comparison periods are undefined, not zero."
+    ]
+  },
+  "business_policy": {
+    "sales_and_profit_status": "Completed",
+    "all_statuses": [
+      "Completed",
+      "Cancelled",
+      "Returned"
+    ],
+    "returned_and_cancelled": "Retain order-level values for operational analysis; exclude from completed sales and profit.",
+    "revenue_definition": "Completed net sales after discounts; educational revenue proxy, not accounting recognition or refund ledger.",
+    "currency_storage": "integer paise",
+    "currency_display": "INR = paise / 100; round final ratios to two decimals half-up",
+    "empty_additive_metric": "0 for a valid in-coverage slice with no qualifying rows",
+    "undefined_ratio": "null when denominator is zero; profit contribution also null if total profit is negative",
+    "non_additive": "Do not sum distinct counts, averages, rates or percentages across overlapping groups."
+  },
+  "rules": [
+    "Use only actual listed tables and columns.",
+    "Join on the declared keys.",
+    "Do not multiply fact rows.",
+    "Convert currency to INR at presentation boundary; keep authoritative sums in paise.",
+    "Default to Completed for sales and profit."
+  ]
+}

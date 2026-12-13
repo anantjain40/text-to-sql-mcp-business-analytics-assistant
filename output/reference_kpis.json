@@ -1,0 +1,355 @@
+{
+  "status": "PASS",
+  "scope": "all source dates except growth uses Jan-Nov 2026 vs Jan-Nov 2025",
+  "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+  "source_sha256": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+  "metrics": {
+    "total_orders": {
+      "unit": "orders",
+      "numerator": 12000,
+      "denominator": null,
+      "value": 12000
+    },
+    "completed_orders": {
+      "unit": "orders",
+      "numerator": 10812,
+      "denominator": null,
+      "value": 10812
+    },
+    "completed_net_sales": {
+      "unit": "INR",
+      "numerator": 11945062053,
+      "denominator": null,
+      "value": "119450620.53"
+    },
+    "gross_profit": {
+      "unit": "INR",
+      "numerator": 2183809046,
+      "denominator": null,
+      "value": "21838090.46"
+    },
+    "gross_margin_pct": {
+      "unit": "percent",
+      "numerator": 2183809046,
+      "denominator": 11945062053,
+      "value": "18.28"
+    },
+    "average_order_value": {
+      "unit": "INR",
+      "numerator": 11945062053,
+      "denominator": 10812,
+      "value": "11047.97"
+    },
+    "total_units_sold": {
+      "unit": "units",
+      "numerator": 85766,
+      "denominator": null,
+      "value": 85766
+    },
+    "cancellation_rate_pct": {
+      "unit": "percent",
+      "numerator": 720,
+      "denominator": 12000,
+      "value": "6.00"
+    },
+    "return_rate_pct": {
+      "unit": "percent",
+      "numerator": 468,
+      "denominator": 11280,
+      "value": "4.15"
+    },
+    "active_customers": {
+      "unit": "customers",
+      "numerator": 800,
+      "denominator": null,
+      "value": 800
+    },
+    "repeat_customer_rate_pct": {
+      "unit": "percent",
+      "numerator": 800,
+      "denominator": 800,
+      "value": "100.00"
+    },
+    "sales_growth_pct": {
+      "unit": "percent",
+      "numerator": 1102999996,
+      "denominator": 5110017779,
+      "value": "21.59"
+    },
+    "regional_sales_contribution_pct": {
+      "unit": "percent",
+      "groups": {
+        "Central": {
+          "numerator": 1700353356,
+          "denominator": 11945062053,
+          "value": "14.23"
+        },
+        "East": {
+          "numerator": 1647753796,
+          "denominator": 11945062053,
+          "value": "13.79"
+        },
+        "North": {
+          "numerator": 2630677853,
+          "denominator": 11945062053,
+          "value": "22.02"
+        },
+        "South": {
+          "numerator": 2758190605,
+          "denominator": 11945062053,
+          "value": "23.09"
+        },
+        "West": {
+          "numerator": 3208086443,
+          "denominator": 11945062053,
+          "value": "26.86"
+        }
+      }
+    },
+    "product_profit_contribution_pct": {
+      "unit": "percent",
+      "groups": {
+        "P001": {
+          "numerator": 59272871,
+          "denominator": 2183809046,
+          "value": "2.71"
+        },
+        "P002": {
+          "numerator": 108168435,
+          "denominator": 2183809046,
+          "value": "4.95"
+        },
+        "P003": {
+          "numerator": 26973001,
+          "denominator": 2183809046,
+          "value": "1.24"
+        },
+        "P004": {
+          "numerator": 78884033,
+          "denominator": 2183809046,
+          "value": "3.61"
+        },
+        "P005": {
+          "numerator": 72685760,
+          "denominator": 2183809046,
+          "value": "3.33"
+        },
+        "P006": {
+          "numerator": 23296566,
+          "denominator": 2183809046,
+          "value": "1.07"
+        },
+        "P007": {
+          "numerator": 132007026,
+          "denominator": 2183809046,
+          "value": "6.04"
+        },
+        "P008": {
+          "numerator": 36845584,
+          "denominator": 2183809046,
+          "value": "1.69"
+        },
+        "P009": {
+          "numerator": 85825034,
+          "denominator": 2183809046,
+          "value": "3.93"
+        },
+        "P010": {
+          "numerator": 65409346,
+          "denominator": 2183809046,
+          "value": "3.00"
+        },
+        "P011": {
+          "numerator": 55213837,
+          "denominator": 2183809046,
+          "value": "2.53"
+        },
+        "P012": {
+          "numerator": 183209640,
+          "denominator": 2183809046,
+          "value": "8.39"
+        },
+        "P013": {
+          "numerator": 18024045,
+          "denominator": 2183809046,
+          "value": "0.83"
+        },
+        "P014": {
+          "numerator": 92809630,
+          "denominator": 2183809046,
+          "value": "4.25"
+        },
+        "P015": {
+          "numerator": 165071714,
+          "denominator": 2183809046,
+          "value": "7.56"
+        },
+        "P016": {
+          "numerator": 149707398,
+          "denominator": 2183809046,
+          "value": "6.86"
+        },
+        "P017": {
+          "numerator": 39059309,
+          "denominator": 2183809046,
+          "value": "1.79"
+        },
+        "P018": {
+          "numerator": 56355547,
+          "denominator": 2183809046,
+          "value": "2.58"
+        },
+        "P019": {
+          "numerator": 161997574,
+          "denominator": 2183809046,
+          "value": "7.42"
+        },
+        "P020": {
+          "numerator": 42767245,
+          "denominator": 2183809046,
+          "value": "1.96"
+        },
+        "P021": {
+          "numerator": 55250792,
+          "denominator": 2183809046,
+          "value": "2.53"
+        },
+        "P022": {
+          "numerator": 117027511,
+          "denominator": 2183809046,
+          "value": "5.36"
+        },
+        "P023": {
+          "numerator": 17172175,
+          "denominator": 2183809046,
+          "value": "0.79"
+        },
+        "P024": {
+          "numerator": 35428588,
+          "denominator": 2183809046,
+          "value": "1.62"
+        },
+        "P025": {
+          "numerator": 83829520,
+          "denominator": 2183809046,
+          "value": "3.84"
+        },
+        "P026": {
+          "numerator": 34229241,
+          "denominator": 2183809046,
+          "value": "1.57"
+        },
+        "P027": {
+          "numerator": 20680894,
+          "denominator": 2183809046,
+          "value": "0.95"
+        },
+        "P028": {
+          "numerator": 99463308,
+          "denominator": 2183809046,
+          "value": "4.55"
+        },
+        "P029": {
+          "numerator": 20935170,
+          "denominator": 2183809046,
+          "value": "0.96"
+        },
+        "P030": {
+          "numerator": 46208252,
+          "denominator": 2183809046,
+          "value": "2.12"
+        }
+      }
+    },
+    "weighted_discount_rate_pct": {
+      "unit": "percent",
+      "numerator": 1441119665,
+      "denominator": 13386181718,
+      "value": "10.77"
+    }
+  },
+  "reference_sql": {
+    "total_orders": {
+      "sql": "SELECT COUNT(DISTINCT order_id) FROM fact_orders",
+      "parameters": []
+    },
+    "completed_orders": {
+      "sql": "SELECT COUNT(*) FROM fact_orders WHERE order_status='Completed'",
+      "parameters": []
+    },
+    "completed_net_sales": {
+      "sql": "SELECT COALESCE(SUM(net_sales_paise),0) FROM fact_orders WHERE order_status='Completed'",
+      "parameters": []
+    },
+    "gross_profit": {
+      "sql": "SELECT COALESCE(SUM(gross_profit_paise),0) FROM fact_orders WHERE order_status='Completed'",
+      "parameters": []
+    },
+    "gross_margin_pct": {
+      "sql": "SELECT COALESCE(SUM(gross_profit_paise),0),COALESCE(SUM(net_sales_paise),0) FROM fact_orders WHERE order_status='Completed'",
+      "parameters": []
+    },
+    "average_order_value": {
+      "sql": "SELECT COALESCE(SUM(net_sales_paise),0),COUNT(*) FROM fact_orders WHERE order_status='Completed'",
+      "parameters": []
+    },
+    "total_units_sold": {
+      "sql": "SELECT COALESCE(SUM(quantity),0) FROM fact_orders WHERE order_status='Completed'",
+      "parameters": []
+    },
+    "cancellation_rate_pct": {
+      "sql": "SELECT COUNT(CASE WHEN order_status='Cancelled' THEN 1 END),COUNT(*) FROM fact_orders",
+      "parameters": []
+    },
+    "return_rate_pct": {
+      "sql": "SELECT COUNT(CASE WHEN order_status='Returned' THEN 1 END),COUNT(*) FROM fact_orders WHERE order_status IN ('Completed','Returned')",
+      "parameters": []
+    },
+    "active_customers": {
+      "sql": "SELECT COUNT(DISTINCT customer_id) FROM fact_orders WHERE order_status='Completed'",
+      "parameters": []
+    },
+    "repeat_customer_rate_pct": {
+      "sql": "SELECT COUNT(CASE WHEN n>=2 THEN 1 END),COUNT(*) FROM (SELECT customer_id,COUNT(*) AS n FROM fact_orders WHERE order_status='Completed' GROUP BY customer_id)",
+      "parameters": []
+    },
+    "weighted_discount_rate_pct": {
+      "sql": "SELECT COALESCE(SUM(discount_amount_paise),0),COALESCE(SUM(gross_sales_paise),0) FROM fact_orders WHERE order_status='Completed'",
+      "parameters": []
+    },
+    "sales_growth_pct": {
+      "sql": "SELECT COALESCE(SUM(CASE WHEN order_date BETWEEN ? AND ? THEN net_sales_paise ELSE 0 END),0),COALESCE(SUM(CASE WHEN order_date BETWEEN ? AND ? THEN net_sales_paise ELSE 0 END),0) FROM fact_orders WHERE order_status='Completed'",
+      "parameters": [
+        "2026-01-01",
+        "2026-11-30",
+        "2025-01-01",
+        "2025-11-30"
+      ],
+      "postprocess": "numerator=current minus previous; denominator=previous"
+    },
+    "regional_sales_contribution_pct": {
+      "sql": "SELECT f.region,SUM(f.net_sales_paise) FROM fact_orders f WHERE f.order_status='Completed' GROUP BY f.region ORDER BY f.region",
+      "parameters": [],
+      "postprocess": "divide each group by all-group aggregate from the same scope"
+    },
+    "product_profit_contribution_pct": {
+      "sql": "SELECT f.product_id,SUM(f.gross_profit_paise) FROM fact_orders f WHERE f.order_status='Completed' GROUP BY f.product_id ORDER BY f.product_id",
+      "parameters": [],
+      "postprocess": "divide each group by all-group aggregate from the same scope"
+    }
+  },
+  "growth_periods": {
+    "current": [
+      "2026-01-01",
+      "2026-11-30"
+    ],
+    "prior": [
+      "2025-01-01",
+      "2025-11-30"
+    ],
+    "current_paise": 6213017775,
+    "prior_paise": 5110017779
+  },
+  "rounding": "Decimal half-up to two decimals; currency and percentages stored as display strings; raw components are integers",
+  "currency_storage": "paise"
+}

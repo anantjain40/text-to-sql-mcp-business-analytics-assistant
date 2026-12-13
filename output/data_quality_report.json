@@ -1,0 +1,267 @@
+{
+  "timestamp_utc": "2026-12-12T19:32:07.117613+00:00",
+  "status": "PASS",
+  "checks": {
+    "Phase 1 dependency freeze verified": {
+      "passed": true
+    },
+    "Phase 1 dataset preparation verified": {
+      "passed": true
+    },
+    "Original source fingerprint matches": {
+      "passed": true
+    },
+    "Generator fingerprint matches": {
+      "passed": true
+    },
+    "Exact CSV header and column order": {
+      "passed": true
+    },
+    "All records have 19 fields": {
+      "passed": true
+    },
+    "Expected row count": {
+      "passed": true
+    },
+    "No missing or blank values": {
+      "passed": true,
+      "violations": 0
+    },
+    "No leading or trailing whitespace": {
+      "passed": true,
+      "violations": 0
+    },
+    "No duplicate complete rows": {
+      "passed": true,
+      "violations": 0
+    },
+    "Unique order IDs": {
+      "passed": true,
+      "violations": 0
+    },
+    "Exact order identifier domain": {
+      "passed": true
+    },
+    "Exact customer identifier domain": {
+      "passed": true
+    },
+    "Exact product identifier domain": {
+      "passed": true
+    },
+    "region: expected category domain": {
+      "passed": true
+    },
+    "customer_segment: expected category domain": {
+      "passed": true
+    },
+    "product_category: expected category domain": {
+      "passed": true
+    },
+    "sales_channel: expected category domain": {
+      "passed": true
+    },
+    "order_status: expected category domain": {
+      "passed": true
+    },
+    "Customer ID maps to one segment": {
+      "passed": true
+    },
+    "Product ID maps to one name": {
+      "passed": true
+    },
+    "Product ID maps to one category": {
+      "passed": true
+    },
+    "Product names map to unique IDs": {
+      "passed": true
+    },
+    "ISO date format": {
+      "passed": true,
+      "violations": 0
+    },
+    "Valid calendar dates": {
+      "passed": true,
+      "violations": 0
+    },
+    "All dates within source coverage": {
+      "passed": true,
+      "violations": 0
+    },
+    "Exact start and end date": {
+      "passed": true
+    },
+    "All 23 calendar months represented": {
+      "passed": true
+    },
+    "Quantity is an integer": {
+      "passed": true,
+      "violations": 0
+    },
+    "Discount is an integer percentage": {
+      "passed": true,
+      "violations": 0
+    },
+    "unit_price_inr: exact two-decimal currency": {
+      "passed": true,
+      "violations": 0
+    },
+    "unit_cost_inr: exact two-decimal currency": {
+      "passed": true,
+      "violations": 0
+    },
+    "gross_sales_inr: exact two-decimal currency": {
+      "passed": true,
+      "violations": 0
+    },
+    "discount_amount_inr: exact two-decimal currency": {
+      "passed": true,
+      "violations": 0
+    },
+    "net_sales_inr: exact two-decimal currency": {
+      "passed": true,
+      "violations": 0
+    },
+    "total_cost_inr: exact two-decimal currency": {
+      "passed": true,
+      "violations": 0
+    },
+    "gross_profit_inr: exact two-decimal currency": {
+      "passed": true,
+      "violations": 0
+    },
+    "Quantity obeys segment-specific generator range": {
+      "passed": true,
+      "violations": 0
+    },
+    "Discount obeys approved generator values": {
+      "passed": true,
+      "violations": 0
+    },
+    "unit_price_inr: nonnegative": {
+      "passed": true,
+      "violations": 0
+    },
+    "unit_cost_inr: nonnegative": {
+      "passed": true,
+      "violations": 0
+    },
+    "gross_sales_inr: nonnegative": {
+      "passed": true,
+      "violations": 0
+    },
+    "discount_amount_inr: nonnegative": {
+      "passed": true,
+      "violations": 0
+    },
+    "net_sales_inr: nonnegative": {
+      "passed": true,
+      "violations": 0
+    },
+    "total_cost_inr: nonnegative": {
+      "passed": true,
+      "violations": 0
+    },
+    "Gross sales = quantity x unit price": {
+      "passed": true,
+      "violations": 0
+    },
+    "Discount = gross x percent, half-up to paise": {
+      "passed": true,
+      "violations": 0
+    },
+    "Net sales = gross minus discount": {
+      "passed": true,
+      "violations": 0
+    },
+    "Total cost = quantity x unit cost": {
+      "passed": true,
+      "violations": 0
+    },
+    "Gross profit = net sales minus cost": {
+      "passed": true,
+      "violations": 0
+    },
+    "Discount amount does not exceed gross sales": {
+      "passed": true,
+      "violations": 0
+    },
+    "Order status totals reconcile to Phase 1": {
+      "passed": true
+    },
+    "All categorical distributions reconcile to Phase 1": {
+      "passed": true
+    },
+    "Loss-making completed orders are retained": {
+      "passed": true
+    },
+    "Source bytes remain unchanged": {
+      "passed": true
+    }
+  },
+  "passed": 55,
+  "total": 55,
+  "evidence": {
+    "source_sha256": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+    "rows": 12000,
+    "columns": 19,
+    "unique_customers": 800,
+    "unique_products": 30,
+    "start_date": "2025-01-01",
+    "end_date": "2026-11-30",
+    "status_counts": {
+      "Completed": 10812,
+      "Cancelled": 720,
+      "Returned": 468
+    },
+    "loss_making_completed_orders": 1075,
+    "completed_totals_paise": {
+      "gross_sales_inr": 13386181718,
+      "discount_amount_inr": 1441119665,
+      "net_sales_inr": 11945062053,
+      "total_cost_inr": 9761253007,
+      "gross_profit_inr": 2183809046
+    },
+    "numeric_ranges_paise": {
+      "unit_price_inr": {
+        "min": 20970,
+        "max": 329890
+      },
+      "unit_cost_inr": {
+        "min": 12703,
+        "max": 226535
+      },
+      "gross_sales_inr": {
+        "min": 20970,
+        "max": 6417860
+      },
+      "discount_amount_inr": {
+        "min": 0,
+        "max": 1974392
+      },
+      "net_sales_inr": {
+        "min": 17300,
+        "max": 6297900
+      },
+      "total_cost_inr": {
+        "min": 12703,
+        "max": 4445200
+      },
+      "gross_profit_inr": {
+        "min": -975593,
+        "max": 2286684
+      }
+    },
+    "quantity_range": [
+      1,
+      20
+    ],
+    "discount_pct_range": [
+      0,
+      35
+    ],
+    "rows_removed": 0,
+    "rows_modified": 0,
+    "values_imputed": 0
+  },
+  "error": null
+}

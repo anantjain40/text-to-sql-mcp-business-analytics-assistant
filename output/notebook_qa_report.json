@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "passed": 13,
+  "total": 13,
+  "checks": {
+    "Exact delivered notebook source": true,
+    "All 34 numbered sections present": true,
+    "Expected 24 executable and 35 Markdown cells": true,
+    "No blank or duplicate cells": true,
+    "All Python cells compile": true,
+    "Saved execution counts consecutive from fresh kernel": true,
+    "No stored execution errors": true,
+    "Final analytical QA receipt present": true,
+    "Recorded zero generation requests and unchanged artifacts": true,
+    "Configured credential absent from notebook": true,
+    "Saved run receipt matches current freeze": true,
+    "Executive and analytical evidence verified": true,
+    "Notebook bytes unchanged during verifier": true
+  },
+  "notebook_path": "notebooks/text_to_sql_mcp_analytics.ipynb",
+  "notebook_sha256": "055f9cce3564f55c3bf4f67ac91c88983c21ebc452950b44901235cba215636d",
+  "notebook_source_sha256": "4d7021960ab458ae27ba902aa48477a73dadaeb0ee69e36eae99739ab91a36af",
+  "freeze_sha256": "ca5ea83f0c64c1bc506f77a9dc483839d1cc31377af7a603294c22ba8d77d9d7",
+  "analytical_checks_reported": 66,
+  "code_cells": 24,
+  "markdown_cells": 35,
+  "sections": 34,
+  "verified_at_utc": "2026-12-13T17:54:16.765527+00:00",
+  "gemini_requests": 0,
+  "scope": "Saved notebook verification after user-confirmed Restart & Run All; execution counts and saved receipt are evidence, not independent proof of kernel history."
+}

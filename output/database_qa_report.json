@@ -1,0 +1,137 @@
+{
+  "timestamp_utc": "2026-12-12T19:44:09.217190+00:00",
+  "status": "PASS",
+  "checks": {
+    "Dependency lock matches frozen manifest": true,
+    "Analytical dataset freeze verified": true,
+    "Source audit passed and report fingerprint matches": true,
+    "Frozen source fingerprint matches": true,
+    "Frozen source dimensions": true,
+    "Customer attributes consistent before deduplication": true,
+    "Product attributes consistent before deduplication": true,
+    "Customer dimension unique keys": true,
+    "Product dimension unique keys": true,
+    "Fact grain and unique order identifiers": true,
+    "Source customer references complete": true,
+    "Source product references complete": true,
+    "Foreign key enforcement enabled for builder": true,
+    "SQLite integrity check": true,
+    "SQLite foreign key check": true,
+    "Exact three business tables": true,
+    "Exact table column definitions": true,
+    "Primary keys present on all tables": true,
+    "Both foreign key relationships declared": true,
+    "All three tables are STRICT": true,
+    "Required indexes exist": true,
+    "All table counts reconcile": true,
+    "Customer dimension matches source row for row": true,
+    "Product dimension matches source row for row": true,
+    "Fact table matches source row for row": true,
+    "Join preserves 12000 orders": true,
+    "All joined attributes match frozen CSV": true,
+    "Duplicate order rejected": true,
+    "Orphan customer rejected": true,
+    "Orphan product rejected": true,
+    "Invalid quantity rejected": true,
+    "Incorrect financial identity rejected": true,
+    "Invalid status rejected": true,
+    "Constraint tests leave records unchanged": true,
+    "Order status distribution reconciles": true,
+    "All five completed financial totals reconcile exactly": true,
+    "Loss-making completed orders preserved": true,
+    "Status/date query uses intended index": true,
+    "Read-only connection can query": true,
+    "Read-only connection rejects writes": true,
+    "Read-only test leaves database bytes unchanged": true,
+    "Original source remains unchanged": true,
+    "Published database hash matches verified candidate": true
+  },
+  "passed": 43,
+  "total": 43,
+  "evidence": {
+    "database_path": "database/business_analytics.db",
+    "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+    "source_sha256": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+    "dataset_freeze_manifest_sha256": "013e6e115f58944bed516a129a118ea34d1b5aacb387b082010cdbed6240673a",
+    "table_counts": {
+      "dim_customers": 800,
+      "dim_products": 30,
+      "fact_orders": 12000
+    },
+    "status_counts": {
+      "Cancelled": 720,
+      "Completed": 10812,
+      "Returned": 468
+    },
+    "completed_totals_paise": {
+      "gross_sales_inr": 13386181718,
+      "discount_amount_inr": 1441119665,
+      "net_sales_inr": 11945062053,
+      "total_cost_inr": 9761253007,
+      "gross_profit_inr": 2183809046
+    },
+    "loss_making_completed_orders": 1075,
+    "join_rows": 12000,
+    "indexes": [
+      "idx_orders_customer",
+      "idx_orders_date",
+      "idx_orders_product",
+      "idx_orders_status_date"
+    ],
+    "query_plan": [
+      [
+        4,
+        0,
+        49,
+        "SEARCH fact_orders USING INDEX idx_orders_status_date (order_status=? AND order_date>? AND order_date<?)"
+      ]
+    ],
+    "schema": [
+      [
+        "index",
+        "idx_orders_customer",
+        "fact_orders",
+        "CREATE INDEX idx_orders_customer ON fact_orders(customer_id)"
+      ],
+      [
+        "index",
+        "idx_orders_date",
+        "fact_orders",
+        "CREATE INDEX idx_orders_date ON fact_orders(order_date)"
+      ],
+      [
+        "index",
+        "idx_orders_product",
+        "fact_orders",
+        "CREATE INDEX idx_orders_product ON fact_orders(product_id)"
+      ],
+      [
+        "index",
+        "idx_orders_status_date",
+        "fact_orders",
+        "CREATE INDEX idx_orders_status_date ON fact_orders(order_status,order_date)"
+      ],
+      [
+        "table",
+        "dim_customers",
+        "dim_customers",
+        "CREATE TABLE dim_customers (\n customer_id TEXT PRIMARY KEY NOT NULL,\n customer_segment TEXT NOT NULL CHECK(customer_segment IN ('Retail','Wholesale','Corporate','Small Business'))\n) STRICT"
+      ],
+      [
+        "table",
+        "dim_products",
+        "dim_products",
+        "CREATE TABLE dim_products (\n product_id TEXT PRIMARY KEY NOT NULL,\n product_name TEXT NOT NULL UNIQUE,\n product_category TEXT NOT NULL CHECK(product_category IN ('Electronics','Office Supplies','Home and Kitchen','Personal Care','Industrial Supplies'))\n) STRICT"
+      ],
+      [
+        "table",
+        "fact_orders",
+        "fact_orders",
+        "CREATE TABLE fact_orders (\n order_id TEXT PRIMARY KEY NOT NULL,\n order_date TEXT NOT NULL CHECK(length(order_date)=10 AND order_date BETWEEN '2025-01-01' AND '2026-11-30'),\n customer_id TEXT NOT NULL REFERENCES dim_customers(customer_id),\n product_id TEXT NOT NULL REFERENCES dim_products(product_id),\n region TEXT NOT NULL CHECK(region IN ('North','South','East','West','Central')),\n sales_channel TEXT NOT NULL CHECK(sales_channel IN ('Online','Distributor','Direct Sales','Retail Store')),\n quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 20),\n unit_price_paise INTEGER NOT NULL CHECK(unit_price_paise>=0),\n unit_cost_paise INTEGER NOT NULL CHECK(unit_cost_paise>=0),\n discount_pct INTEGER NOT NULL CHECK(discount_pct IN (0,5,10,15,20,25,30,35)),\n order_status TEXT NOT NULL CHECK(order_status IN ('Completed','Cancelled','Returned')),\n gross_sales_paise INTEGER NOT NULL CHECK(gross_sales_paise=quantity*unit_price_paise),\n discount_amount_paise INTEGER NOT NULL CHECK(discount_amount_paise=(gross_sales_paise*discount_pct+50)/100),\n net_sales_paise INTEGER NOT NULL CHECK(net_sales_paise=gross_sales_paise-discount_amount_paise),\n total_cost_paise INTEGER NOT NULL CHECK(total_cost_paise=quantity*unit_cost_paise),\n gross_profit_paise INTEGER NOT NULL CHECK(gross_profit_paise=net_sales_paise-total_cost_paise)\n) STRICT"
+      ]
+    ],
+    "currency_storage": "integer paise",
+    "sqlite_version": "3.50.4"
+  },
+  "error": null
+}

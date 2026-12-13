@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "scope": "Phase 3.8\u20133.9 development smoke checks; not held-out or final narrative QA",
+  "timestamp_utc": "2026-12-13T06:44:52.082602+00:00",
+  "checks": {
+    "Five schema declarations validated": true,
+    "Unexpected argument rejected": true,
+    "Wrong argument type rejected": true,
+    "Metadata feedback then analytical invocation": true,
+    "Tool budget exhaustion stops dispatch": true,
+    "Unknown function blocked before dispatch": true,
+    "Parallel function proposals rejected": true,
+    "No tool request does not invent an answer": true,
+    "Blocked SQL ends workflow without retry": true,
+    "Snapshot mismatch stops workflow": true,
+    "Production MCP prerequisite 68/68": true,
+    "Frozen dependency and source fingerprints": true,
+    "overall_margin: genuine analytical MCP result": true,
+    "overall_margin: independent numerical reconciliation": true,
+    "overall_margin: lifecycle, integrity and budget": true,
+    "filtered_sales: genuine analytical MCP result": true,
+    "filtered_sales: independent numerical reconciliation": true,
+    "filtered_sales: lifecycle, integrity and budget": true,
+    "custom_ranking: genuine analytical MCP result": true,
+    "custom_ranking: independent numerical reconciliation": true,
+    "custom_ranking: lifecycle, integrity and budget": true,
+    "Canonical source and database unchanged": true
+  },
+  "passed": 22,
+  "total": 22,
+  "not_run": 0,
+  "cases": {
+    "overall_margin": {
+      "status": "ok",
+      "error_code": null,
+      "question": "What is the overall gross margin percentage across all available dates?",
+      "tool_trace": [
+        {
+          "tool": "get_business_kpi",
+          "arguments": {
+            "metric_name": "gross_margin_pct"
+          },
+          "status": "ok",
+          "error_code": null,
+          "duration_ms": 54.944
+        }
+      ],
+      "result": {
+        "status": "ok",
+        "metric_id": "gross_margin_pct",
+        "value": "18.28",
+        "unit": "percent",
+        "numerator": 2183809046,
+        "denominator": 11945062053,
+        "filters": {
+          "start_date": "2025-01-01",
+          "end_date": "2026-11-30"
+        },
+        "executed_sql": "SELECT COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.gross_profit_paise ELSE 0 END),0), COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.net_sales_paise ELSE 0 END),0) FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_date BETWEEN ? AND ?",
+        "parameters": [
+          "2025-01-01",
+          "2026-11-30"
+        ],
+        "error_code": null,
+        "message": null,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+      },
+      "llm_requests": 1,
+      "tool_calls": 1,
+      "latency_seconds": 1.341,
+      "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "server_pid": 14268,
+      "protocol_version": "2025-11-25",
+      "server_terminated": true,
+      "database_unchanged": true
+    },
+    "filtered_sales": {
+      "status": "ok",
+      "error_code": null,
+      "question": "What were completed net sales in West from July 1 to September 30, 2026?",
+      "tool_trace": [
+        {
+          "tool": "get_business_kpi",
+          "arguments": {
+            "metric_name": "completed_net_sales",
+            "start_date": "2026-07-01",
+            "end_date": "2026-09-30",
+            "region": "West"
+          },
+          "status": "ok",
+          "error_code": null,
+          "duration_ms": 67.317
+        }
+      ],
+      "result": {
+        "status": "ok",
+        "metric_id": "completed_net_sales",
+        "value": "5126395.56",
+        "unit": "INR",
+        "numerator": 512639556,
+        "denominator": null,
+        "filters": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "region": "West"
+        },
+        "executed_sql": "SELECT COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.net_sales_paise ELSE 0 END),0), NULL FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_date BETWEEN ? AND ? AND f.region = ?",
+        "parameters": [
+          "2026-07-01",
+          "2026-09-30",
+          "West"
+        ],
+        "error_code": null,
+        "message": null,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+      },
+      "llm_requests": 1,
+      "tool_calls": 1,
+      "latency_seconds": 1.82,
+      "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "server_pid": 14576,
+      "protocol_version": "2025-11-25",
+      "server_terminated": true,
+      "database_unchanged": true
+    },
+    "custom_ranking": {
+      "status": "ok",
+      "error_code": null,
+      "question": "Which five product IDs generated the highest completed gross profit in West across all available dates? Return exactly two columns: product_id and total gross profit in integer paise, ranked descending by profit, then ascending product_id for ties.",
+      "tool_trace": [
+        {
+          "tool": "execute_readonly_sql",
+          "arguments": {
+            "query": "SELECT product_id, SUM(gross_profit_paise) AS total_gross_profit_paise\nFROM fact_orders\nWHERE region = 'West' AND order_status = 'Completed'\nGROUP BY product_id\nORDER BY total_gross_profit_paise DESC, product_id ASC\nLIMIT 5"
+          },
+          "status": "ok",
+          "error_code": null,
+          "duration_ms": 331.352
+        }
+      ],
+      "result": {
+        "status": "ok",
+        "executed_sql": "SELECT product_id, SUM(gross_profit_paise) AS total_gross_profit_paise\nFROM fact_orders\nWHERE region = 'West' AND order_status = 'Completed'\nGROUP BY product_id\nORDER BY total_gross_profit_paise DESC, product_id ASC\nLIMIT 5",
+        "columns": [
+          "product_id",
+          "total_gross_profit_paise"
+        ],
+        "rows": [
+          [
+            "P012",
+            51057261
+          ],
+          [
+            "P019",
+            46320718
+          ],
+          [
+            "P015",
+            39270491
+          ],
+          [
+            "P016",
+            36923159
+          ],
+          [
+            "P007",
+            36584395
+          ]
+        ],
+        "row_count": 5,
+        "truncated": false,
+        "duration_ms": 14.98,
+        "error_code": null,
+        "message": null,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+      },
+      "llm_requests": 1,
+      "tool_calls": 1,
+      "latency_seconds": 1.988,
+      "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "server_pid": 6852,
+      "protocol_version": "2025-11-25",
+      "server_terminated": true,
+      "database_unchanged": true
+    }
+  },
+  "errors": null
+}

@@ -1,0 +1,72 @@
+{
+  "timestamp_utc": "2026-12-12T18:55:47.869941+00:00",
+  "python_version": "3.13.16",
+  "sqlite_version": "3.50.4",
+  "checks": {
+    "Correct project virtual environment": true,
+    "Python runtime 3.13.16": true,
+    "All resolved package versions unchanged": true,
+    "Pandas DataFrame aggregation": true,
+    "NumPy numerical operations": true,
+    "Pydantic valid input accepted": true,
+    "Pydantic invalid input rejected": true,
+    "SQLGlot SELECT parsing": true,
+    "SQLGlot destructive statement rejection": true,
+    "Plotly figure serialization": true,
+    "SQLite database and table creation": true,
+    "SQLite primary key enforcement": true,
+    "SQLite deterministic query result": true,
+    "SQLite read-only connection": true,
+    "MCP STDIO transport opened": true,
+    "MCP initialization and handshake": true,
+    "MCP tool discovery": true,
+    "MCP tool input schema": true,
+    "Genuine MCP tool invocation": true,
+    "Structured MCP tool response": true,
+    "MCP numerical result equals 300": true,
+    "Independent MCP server process": true,
+    "Invalid MCP tool arguments rejected": true,
+    "Unknown MCP tool rejected": true,
+    "Destructive SQL rejected through MCP": true,
+    "Multiple SQL statements rejected through MCP": true,
+    "Unauthorized table rejected through MCP": true,
+    "MCP session and transport closed": true,
+    "MCP server subprocess terminated": true,
+    "Complete asynchronous MCP smoke workflow": true,
+    "Streamlit application execution": true,
+    "Streamlit local HTTP server startup": true,
+    "Streamlit subprocess terminated": true,
+    "Complete Streamlit smoke workflow": true,
+    "Database unchanged after rejected operations": true,
+    "Dedicated Jupyter kernel alignment": true,
+    "Installed dependency consistency": true,
+    "Actual Gemini API inference": true,
+    "Gemini structured JSON output": true,
+    "Gemini business intent extraction": true
+  },
+  "passed": 40,
+  "failed": 0,
+  "total": 40,
+  "evidence": {
+    "mcp_protocol_version": "2025-11-25",
+    "discovered_tools": [
+      "execute_readonly_sql"
+    ],
+    "mcp_database_result": [
+      [
+        300
+      ]
+    ],
+    "gemini_model": "gemini-3.5-flash-lite",
+    "gemini_latency_seconds": 0.822,
+    "gemini_structured_output": {
+      "metric": "total_sales",
+      "region": "West"
+    },
+    "expected_check_count": 40,
+    "executed_check_count": 40,
+    "missing_check_count": 0
+  },
+  "status": "PASS",
+  "scope": "Phase 1.6 functional preflight"
+}

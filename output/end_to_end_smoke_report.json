@@ -1,0 +1,125 @@
+{
+  "timestamp_utc": "2026-12-12T19:13:38.851685+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "transport": "stdio",
+  "native_function_calling": true,
+  "cases": {
+    "A": {
+      "checks": {
+        "Temporary database created": "PASS",
+        "MCP initialization": "PASS",
+        "MCP tool and schema discovered": "PASS",
+        "Gemini native function call": "PASS",
+        "Tool arguments and SQL validated": "PASS",
+        "Genuine MCP SQL execution": "PASS",
+        "Numerical result independently verified": "PASS",
+        "Gemini final answer grounded": "PASS",
+        "MCP subprocess terminated": "PASS",
+        "Database integrity preserved": "PASS"
+      },
+      "evidence": {
+        "case": "A",
+        "question": "What are the total sales?",
+        "schema": "sales (product_id INTEGER, product TEXT, sales INTEGER)",
+        "expected_result": 300,
+        "protocol_version": "2025-11-25",
+        "discovered_tools": [
+          "execute_readonly_sql"
+        ],
+        "mcp_input_schema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "title": "execute_readonly_sqlArguments",
+          "type": "object"
+        },
+        "sql_generation_seconds": 0.702,
+        "requested_tool": "execute_readonly_sql",
+        "generated_sql": "SELECT SUM(sales) FROM sales",
+        "mcp_roundtrip_seconds": 0.03,
+        "server_pid": 8088,
+        "database_result": [
+          [
+            300
+          ]
+        ],
+        "result_columns": [
+          "SUM(sales)"
+        ],
+        "answer_generation_seconds": 0.648,
+        "gemini_answer": "Total sales are 300.",
+        "database_sha256_before": "f6473286fc15d02dcb53472761a885893cc72246d52ac973db60434c905c5d11",
+        "database_sha256_after": "f6473286fc15d02dcb53472761a885893cc72246d52ac973db60434c905c5d11",
+        "total_latency_seconds": 5.658
+      },
+      "status": "PASS"
+    },
+    "B": {
+      "checks": {
+        "Temporary database created": "PASS",
+        "MCP initialization": "PASS",
+        "MCP tool and schema discovered": "PASS",
+        "Gemini native function call": "PASS",
+        "Tool arguments and SQL validated": "PASS",
+        "Genuine MCP SQL execution": "PASS",
+        "Numerical result independently verified": "PASS",
+        "Gemini final answer grounded": "PASS",
+        "MCP subprocess terminated": "PASS",
+        "Database integrity preserved": "PASS"
+      },
+      "evidence": {
+        "case": "B",
+        "question": "What are the total sales?",
+        "schema": "sales (product_id INTEGER, product TEXT, sales INTEGER)",
+        "expected_result": 500,
+        "protocol_version": "2025-11-25",
+        "discovered_tools": [
+          "execute_readonly_sql"
+        ],
+        "mcp_input_schema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "title": "execute_readonly_sqlArguments",
+          "type": "object"
+        },
+        "sql_generation_seconds": 0.537,
+        "requested_tool": "execute_readonly_sql",
+        "generated_sql": "SELECT SUM(sales) FROM sales;",
+        "mcp_roundtrip_seconds": 0.05,
+        "server_pid": 12060,
+        "database_result": [
+          [
+            500
+          ]
+        ],
+        "result_columns": [
+          "SUM(sales)"
+        ],
+        "answer_generation_seconds": 0.514,
+        "gemini_answer": "Total sales are 500.",
+        "database_sha256_before": "639509f7b2c770c206d3b3fad4abb0aa3c6d82c95ce4a7332720fbc85ccfc594",
+        "database_sha256_after": "639509f7b2c770c206d3b3fad4abb0aa3c6d82c95ce4a7332720fbc85ccfc594",
+        "total_latency_seconds": 5.378
+      },
+      "status": "PASS"
+    }
+  },
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "not_run": 0,
+  "status": "PASS"
+}

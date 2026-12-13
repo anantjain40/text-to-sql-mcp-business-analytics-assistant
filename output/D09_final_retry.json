@@ -1,0 +1,122 @@
+{
+  "question_id": "D09",
+  "configuration": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "max_calls": 4,
+    "artifacts": {
+      "requirements-lock.txt": "cca084eda7df50e2d52aabdfe4365e1a948e83302081789a6fb838201660f469",
+      "config/schema_dictionary.json": "8f6b693496ba48cb5ccbb6e47aa2e0349db39fbb28868571251c791451c05d0a",
+      "config/business_metrics.json": "06dba949926c72f54d5e292d6f919423748762a70394e081325dace083da7665",
+      "database/business_analytics.db": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "data/business_sales.csv": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+      "evaluation/text_to_sql_questions.json": "6091801ea6340a2c95c6b0aef7c361332cad70ab16363ca364bb76951370b218",
+      "python/assistant.py": "b571039311747a6405eb824e76e5fc40b26148331ec4a64396fdd386768658d4",
+      "python/llm_engine.py": "89496668a34d5a32cd856eae25da912f369398002c047dfc3880b427e4ca0c80",
+      "python/answer_grounding.py": "4de3bdd40e1f2e95fba3cf45c7a08c3d3707460bdedad1a4f80b694e9ef034fc",
+      "python/mcp_client.py": "98b0d7677f28f31b3b62ac3bd02d8929c635478b639a4febcc87874d8affba1f",
+      "python/mcp_server.py": "e84559af64da177d4a533c3509b2beb995b0765bdd340590026d3c49831672da",
+      "python/database_tools.py": "4ce4836a7f617bff7df298eff4ccb208d300260877dc34ecef68f6c0dcf1343c",
+      "python/sql_guardrails.py": "1b42da239a03d9012a7efcbe39a6aff71984be46f309e4d785330acc848f098f",
+      "python/evaluate_assistant.py": "84ffaa1cfbf869262b7257a71371eeb590f0ca6319951789069d72e8ab195d25"
+    },
+    "generation_settings": "Existing llm_engine.py; fingerprinted; no changes"
+  },
+  "original_report_sha256": "d8df35784ce266eb446594d2e6dd22b8f802e276f56d473338ee720404bfdf3f",
+  "original_score_preserved": true,
+  "recorded_at_utc": "2026-12-13T14:09:10.508507+00:00",
+  "elapsed_seconds": 7.087,
+  "outcome": {
+    "status": "ok",
+    "error_code": null,
+    "question": "For all regions, calculate completed net sales growth for January\u2013November 2026 versus January\u2013November 2025, rounded to two decimals. Return one growth percentage.",
+    "tool_trace": [
+      {
+        "tool": "execute_readonly_sql",
+        "arguments": {
+          "query": "SELECT ROUND(100.0 * (SUM(CASE WHEN order_date BETWEEN '2026-01-01' AND '2026-11-30' AND order_status = 'Completed' THEN net_sales_paise ELSE 0 END) - SUM(CASE WHEN order_date BETWEEN '2025-01-01' AND '2025-11-30' AND order_status = 'Completed' THEN net_sales_paise ELSE 0 END)) / NULLIF(SUM(CASE WHEN order_date BETWEEN '2025-01-01' AND '2025-11-30' AND order_status = 'Completed' THEN net_sales_paise ELSE 0 END), 0), 2) AS sales_growth_pct FROM fact_orders"
+        },
+        "status": "ok",
+        "error_code": null,
+        "duration_ms": 124.876
+      }
+    ],
+    "result": {
+      "status": "ok",
+      "executed_sql": "SELECT ROUND(100.0 * (SUM(CASE WHEN order_date BETWEEN '2026-01-01' AND '2026-11-30' AND order_status = 'Completed' THEN net_sales_paise ELSE 0 END) - SUM(CASE WHEN order_date BETWEEN '2025-01-01' AND '2025-11-30' AND order_status = 'Completed' THEN net_sales_paise ELSE 0 END)) / NULLIF(SUM(CASE WHEN order_date BETWEEN '2025-01-01' AND '2025-11-30' AND order_status = 'Completed' THEN net_sales_paise ELSE 0 END), 0), 2) AS sales_growth_pct FROM fact_orders",
+      "columns": [
+        "sales_growth_pct"
+      ],
+      "rows": [
+        [
+          21.59
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "duration_ms": 6.051,
+      "error_code": null,
+      "message": null,
+      "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+    },
+    "llm_requests": 1,
+    "tool_calls": 1,
+    "latency_seconds": 1.982,
+    "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+    "correction_attempts": 0,
+    "argument_repair_attempts": 0,
+    "routing_recovery_attempts": 0,
+    "argument_diagnostics": [],
+    "provider_request_seconds": [
+      1.85
+    ],
+    "mcp_startup_seconds": 2.017,
+    "workflow_elapsed_seconds": 4.879,
+    "server_pid": 4940,
+    "protocol_version": "2025-11-25",
+    "server_terminated": true,
+    "database_unchanged": true,
+    "answer": {
+      "text": "sales_growth_pct: 21.59%.",
+      "kind": "scalar",
+      "columns": [
+        "sales_growth_pct"
+      ],
+      "rows": [
+        [
+          21.59
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "limitations": [
+        "Custom SQL result: review the executed SQL for metric definitions, joins, dates and filters. Execution success alone does not establish business-semantic accuracy."
+      ]
+    },
+    "tables_used": [
+      "fact_orders"
+    ],
+    "context": {
+      "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "previous_question": "For all regions, calculate completed net sales growth for January\u2013November 2026 versus January\u2013November 2025, rounded to two decimals. Return one growth percentage.",
+      "previous_metric": null,
+      "filters": {},
+      "first_returned_identifiers": {},
+      "returned_rows": 1
+    }
+  },
+  "assessment": {
+    "first_analytical_execution_success": true,
+    "final_execution_success": true,
+    "result_values_match": true,
+    "structured_answer_fidelity": true,
+    "deterministic_filters_match": null,
+    "preferred_tool_selected": true,
+    "actual_tool": "execute_readonly_sql",
+    "semantic_review": null,
+    "numerical_answer_review": null,
+    "end_to_end_correct": null,
+    "lifecycle_verified": true,
+    "comparison_issue": null
+  }
+}

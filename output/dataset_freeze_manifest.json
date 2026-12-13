@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "analytical_dataset_frozen": true,
+  "frozen_at_utc": "2026-12-12T19:32:07.117613+00:00",
+  "source_type": "synthetic",
+  "dataset_path": "data/business_sales.csv",
+  "dataset_sha256": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+  "generator_sha256": "1084d4def77a24e1a1684d74ea836c0f1853d2690709aee6ce346b68e3a79e77",
+  "audit_report_sha256": "1dcd2c1516174a5d6aff06e7956697b1977084d98846c24256cca7f215b64a6a",
+  "rows": 12000,
+  "columns": 19,
+  "start_date": "2025-01-01",
+  "end_date": "2026-11-30",
+  "rows_removed": 0,
+  "rows_modified": 0,
+  "values_imputed": 0,
+  "currency_storage": "integer paise in derived database",
+  "discount_rounding": "half-up to nearest paise",
+  "status_policy": "Completed orders only for realized analytical sales and gross profit; cancelled and returned order values retained as order attributes, not recognized revenue."
+}

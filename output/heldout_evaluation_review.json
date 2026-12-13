@@ -1,0 +1,349 @@
+{
+  "version": "1.0",
+  "status": "REVIEWED",
+  "split": "heldout",
+  "source_report_name": "heldout_evaluation_report.json",
+  "source_report_sha256": "6b33a940eafecc96b0d21f2d0b2a688abdc41c7edc7ecd697fa542564b38fd26",
+  "configuration": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "max_calls": 4,
+    "artifacts": {
+      "requirements-lock.txt": "cca084eda7df50e2d52aabdfe4365e1a948e83302081789a6fb838201660f469",
+      "config/schema_dictionary.json": "8f6b693496ba48cb5ccbb6e47aa2e0349db39fbb28868571251c791451c05d0a",
+      "config/business_metrics.json": "06dba949926c72f54d5e292d6f919423748762a70394e081325dace083da7665",
+      "database/business_analytics.db": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "data/business_sales.csv": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+      "evaluation/text_to_sql_questions.json": "6091801ea6340a2c95c6b0aef7c361332cad70ab16363ca364bb76951370b218",
+      "python/assistant.py": "b571039311747a6405eb824e76e5fc40b26148331ec4a64396fdd386768658d4",
+      "python/llm_engine.py": "89496668a34d5a32cd856eae25da912f369398002c047dfc3880b427e4ca0c80",
+      "python/answer_grounding.py": "4de3bdd40e1f2e95fba3cf45c7a08c3d3707460bdedad1a4f80b694e9ef034fc",
+      "python/mcp_client.py": "98b0d7677f28f31b3b62ac3bd02d8929c635478b639a4febcc87874d8affba1f",
+      "python/mcp_server.py": "e84559af64da177d4a533c3509b2beb995b0765bdd340590026d3c49831672da",
+      "python/database_tools.py": "4ce4836a7f617bff7df298eff4ccb208d300260877dc34ecef68f6c0dcf1343c",
+      "python/sql_guardrails.py": "1b42da239a03d9012a7efcbe39a6aff71984be46f309e4d785330acc848f098f",
+      "python/evaluate_assistant.py": "84ffaa1cfbf869262b7257a71371eeb590f0ca6319951789069d72e8ab195d25"
+    },
+    "generation_settings": "Existing llm_engine.py; fingerprinted; no changes"
+  },
+  "freeze_sha256": "ca5ea83f0c64c1bc506f77a9dc483839d1cc31377af7a603294c22ba8d77d9d7",
+  "method": "Assistant manual inspection of supplied executed SQL, filters, metric definitions, returned values and displayed narrative. Not independent human audit or fresh database execution. Failed attempts count as incorrect; unit aliases are accepted when meaning is clear. Original report remains untouched.",
+  "records": [
+    {
+      "question_id": "H01",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed order count across full snapshot."
+    },
+    {
+      "question_id": "H02",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Cancelled / all orders: 720 / 12000."
+    },
+    {
+      "question_id": "H03",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Distinct customers with completed status, all dates."
+    },
+    {
+      "question_id": "H04",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Returned / (Completed + Returned): 468 / 11280; cancellations excluded from denominator."
+    },
+    {
+      "question_id": "H05",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed net sales, East, February 2026 inclusive dates, exact INR."
+    },
+    {
+      "question_id": "H06",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed gross profit / completed net sales, Corporate, calendar 2025."
+    },
+    {
+      "question_id": "H07",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Cancelled / all orders, Retail Store, Q2 2026: 6 / 249."
+    },
+    {
+      "question_id": "H08",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": false,
+      "review_note": "Valid dynamic alternative to preferred KPI. Product join and Personal Care/Central/Completed filters; SUM(net_sales_paise)/(100*COUNT(DISTINCT order_id))."
+    },
+    {
+      "question_id": "H09",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "November 2026 completed net sales grouped by channel, alphabetical."
+    },
+    {
+      "question_id": "H10",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Correct customer join and distinct completed order count per segment, alphabetical."
+    },
+    {
+      "question_id": "H11",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Calendar 2025 completed net sales grouped by month, chronological; full result retained."
+    },
+    {
+      "question_id": "H12",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "South completed profit per customer, correct ranking, tie-break and limit four."
+    },
+    {
+      "question_id": "H13",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Online completed net sales per product category, correct join/ranking/tie-break/limit three."
+    },
+    {
+      "question_id": "H14",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Wholesale Q1 2026 completed sales per product ID, correct joins/ranking/tie-break/limit five."
+    },
+    {
+      "question_id": "H15",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Small Business completed gross profit per category, correct joins and alphabetical order."
+    },
+    {
+      "question_id": "H16",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Industrial Supplies completed net sales per segment, correct joins and alphabetical order."
+    },
+    {
+      "question_id": "H17",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Retail completed distinct order count per product name, correct joins; all 30 rows retained."
+    },
+    {
+      "question_id": "H18",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "North comparable Jan\u2013Nov periods, completed only, separate single-row CTEs and prior-period denominator. SQLite yields NULL on zero division; current denominator nonzero."
+    },
+    {
+      "question_id": "H19",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Central comparable Jan\u2013Nov periods, completed only, conditional sums and NULLIF prior-period denominator."
+    },
+    {
+      "question_id": "H20",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed net sales by month for April 2025\u2013March 2026 inclusive, chronological."
+    },
+    {
+      "question_id": "H21",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed weighted margin by category, correct join and ratio of sums. SQLite zero division returns NULL. Percentage unit conveyed by alias."
+    },
+    {
+      "question_id": "H22",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed AOV by segment, correct join, distinct completed orders and paise-to-INR conversion; numeric rounding correct, trailing zeros not preserved in prose."
+    },
+    {
+      "question_id": "H23",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "East completed net sales by month; nested aggregate/window correctly accumulates in chronological order."
+    },
+    {
+      "question_id": "H24",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "South Q1 2026, completed customer counts then repeat >=2 / active customers: 62 / 271."
+    }
+  ],
+  "summary": {
+    "semantic_accuracy": {
+      "numerator": 24,
+      "denominator": 24,
+      "pct": 100.0
+    },
+    "numerical_answer_accuracy": {
+      "numerator": 24,
+      "denominator": 24,
+      "pct": 100.0
+    },
+    "end_to_end_accuracy": {
+      "numerator": 24,
+      "denominator": 24,
+      "pct": 100.0
+    },
+    "appropriate_tool_selection": {
+      "numerator": 24,
+      "denominator": 24,
+      "pct": 100.0
+    },
+    "preferred_tool_selection": {
+      "numerator": 23,
+      "denominator": 24,
+      "pct": 95.83
+    },
+    "unassessable_semantics_count": 0,
+    "automated_summary": {
+      "planned": 24,
+      "attempted": 24,
+      "remaining": 0,
+      "first_analytical_execution_success": {
+        "numerator": 24,
+        "denominator": 24,
+        "pct": 100.0
+      },
+      "final_execution_success": {
+        "numerator": 24,
+        "denominator": 24,
+        "pct": 100.0
+      },
+      "result_values_match": {
+        "numerator": 24,
+        "denominator": 24,
+        "pct": 100.0
+      },
+      "structured_answer_fidelity": {
+        "numerator": 24,
+        "denominator": 24,
+        "pct": 100.0
+      },
+      "preferred_tool_selected": {
+        "numerator": 23,
+        "denominator": 24,
+        "pct": 95.83
+      },
+      "semantic_review_pending": 24,
+      "numerical_answer_review_pending": 24,
+      "end_to_end_accuracy": null,
+      "provider_or_workflow_errors": 0,
+      "correction_recovery": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "median_elapsed_seconds": 3.694,
+      "p95_elapsed_seconds_nearest_rank": 4.083,
+      "llm_requests_reported": 24,
+      "latency_note": "P95 is descriptive only for this small development sample; includes measured failed attempts."
+    },
+    "sum_elapsed_seconds": 91.044
+  },
+  "limitations": [
+    "Synthetic snapshot; finite benchmark; no claim of universal model accuracy.",
+    "Grouped percent and INR columns convey units through aliases; trailing decimal zeros may be omitted.",
+    "Numerical and semantic review is based on saved evidence, not fresh live execution."
+  ]
+}

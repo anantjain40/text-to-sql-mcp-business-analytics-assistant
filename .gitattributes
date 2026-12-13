@@ -1,0 +1,2 @@
+# Preserve exact bytes of frozen source, code, JSON, notebook and reports on checkout.
+* -text

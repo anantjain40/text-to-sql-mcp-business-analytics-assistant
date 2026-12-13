@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "status": "FROZEN",
+  "frozen_at_utc": "2026-12-13T14:13:26.949497+00:00",
+  "state": {
+    "configuration": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "max_calls": 4,
+      "artifacts": {
+        "requirements-lock.txt": "cca084eda7df50e2d52aabdfe4365e1a948e83302081789a6fb838201660f469",
+        "config/schema_dictionary.json": "8f6b693496ba48cb5ccbb6e47aa2e0349db39fbb28868571251c791451c05d0a",
+        "config/business_metrics.json": "06dba949926c72f54d5e292d6f919423748762a70394e081325dace083da7665",
+        "database/business_analytics.db": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "data/business_sales.csv": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+        "evaluation/text_to_sql_questions.json": "6091801ea6340a2c95c6b0aef7c361332cad70ab16363ca364bb76951370b218",
+        "python/assistant.py": "b571039311747a6405eb824e76e5fc40b26148331ec4a64396fdd386768658d4",
+        "python/llm_engine.py": "89496668a34d5a32cd856eae25da912f369398002c047dfc3880b427e4ca0c80",
+        "python/answer_grounding.py": "4de3bdd40e1f2e95fba3cf45c7a08c3d3707460bdedad1a4f80b694e9ef034fc",
+        "python/mcp_client.py": "98b0d7677f28f31b3b62ac3bd02d8929c635478b639a4febcc87874d8affba1f",
+        "python/mcp_server.py": "e84559af64da177d4a533c3509b2beb995b0765bdd340590026d3c49831672da",
+        "python/database_tools.py": "4ce4836a7f617bff7df298eff4ccb208d300260877dc34ecef68f6c0dcf1343c",
+        "python/sql_guardrails.py": "1b42da239a03d9012a7efcbe39a6aff71984be46f309e4d785330acc848f098f",
+        "python/evaluate_assistant.py": "84ffaa1cfbf869262b7257a71371eeb590f0ca6319951789069d72e8ab195d25"
+      },
+      "generation_settings": "Existing llm_engine.py; fingerprinted; no changes"
+    },
+    "runtime": {
+      "python": "3.13.16",
+      "architecture": "64bit",
+      "sqlite": "3.50.4",
+      "database_path": "database/business_analytics.db",
+      "max_query_rows": "200",
+      "max_tool_calls": "8"
+    },
+    "runner_sha256": "bedea46c7c1383c768721efc7d665d9e0e4e5f7d69fb3dc9744b1cdb63dc2a8d",
+    "development_evidence_sha256": {
+      "benchmark_preparation_report.json": "2a089ec096536976f51a4e496a15f997f1fd3678546510d112f076d2249de8ae",
+      "dependency_manifest.json": "87204101cf684b92bf813de3b7ee0e90304ae0073800d784a0be52e928089411",
+      "semantic_layer_qa_report.json": "105336489ec855915e2833038de76af5f2325a9fb083fb092ebc67c86e7aa52f",
+      "conversation_qa_report.json": "78a85f9dca4bc0ed92094fc150ee2501cb0c2036bee890a896ca53d055419e55",
+      "development_evaluation_report.json": "d8df35784ce266eb446594d2e6dd22b8f802e276f56d473338ee720404bfdf3f"
+    },
+    "history_sha256": {
+      "development_evaluation_baseline_raw.json": "42c8d40f898f709a3f00de3b4ed1dba73a5119b4a6a9c41f0ca7c77d5e90cc5b",
+      "development_evaluation_routing_raw.json": "912f1f422a8e7ba328a586c87e2fbafc977204e105065fd2351d3c89c29d05d5"
+    },
+    "development_result": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "development_provider_errors": 1,
+    "heldout_count": 24,
+    "policy": {
+      "no_tuning_after_freeze": true,
+      "no_reference_in_model_input": true,
+      "resume_same_configuration_only": true,
+      "count_failed_attempts": true,
+      "semantic_review": "separate manual review",
+      "generation_settings": "Existing fingerprinted llm_engine.py; AUTO native tool calling; no automatic execution; max_output_tokens=2048; SDK attempts=1",
+      "request_budget": 4
+    }
+  }
+}

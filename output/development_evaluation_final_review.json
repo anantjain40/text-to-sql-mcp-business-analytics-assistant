@@ -1,0 +1,229 @@
+{
+  "version": "1.0",
+  "status": "REVIEWED",
+  "split": "development",
+  "source_report_name": "development_evaluation_report.json",
+  "source_report_sha256": "d8df35784ce266eb446594d2e6dd22b8f802e276f56d473338ee720404bfdf3f",
+  "configuration": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "max_calls": 4,
+    "artifacts": {
+      "requirements-lock.txt": "cca084eda7df50e2d52aabdfe4365e1a948e83302081789a6fb838201660f469",
+      "config/schema_dictionary.json": "8f6b693496ba48cb5ccbb6e47aa2e0349db39fbb28868571251c791451c05d0a",
+      "config/business_metrics.json": "06dba949926c72f54d5e292d6f919423748762a70394e081325dace083da7665",
+      "database/business_analytics.db": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "data/business_sales.csv": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+      "evaluation/text_to_sql_questions.json": "6091801ea6340a2c95c6b0aef7c361332cad70ab16363ca364bb76951370b218",
+      "python/assistant.py": "b571039311747a6405eb824e76e5fc40b26148331ec4a64396fdd386768658d4",
+      "python/llm_engine.py": "89496668a34d5a32cd856eae25da912f369398002c047dfc3880b427e4ca0c80",
+      "python/answer_grounding.py": "4de3bdd40e1f2e95fba3cf45c7a08c3d3707460bdedad1a4f80b694e9ef034fc",
+      "python/mcp_client.py": "98b0d7677f28f31b3b62ac3bd02d8929c635478b639a4febcc87874d8affba1f",
+      "python/mcp_server.py": "e84559af64da177d4a533c3509b2beb995b0765bdd340590026d3c49831672da",
+      "python/database_tools.py": "4ce4836a7f617bff7df298eff4ccb208d300260877dc34ecef68f6c0dcf1343c",
+      "python/sql_guardrails.py": "1b42da239a03d9012a7efcbe39a6aff71984be46f309e4d785330acc848f098f",
+      "python/evaluate_assistant.py": "84ffaa1cfbf869262b7257a71371eeb590f0ca6319951789069d72e8ab195d25"
+    },
+    "generation_settings": "Existing llm_engine.py; fingerprinted; no changes"
+  },
+  "freeze_sha256": null,
+  "method": "Assistant manual inspection of supplied executed SQL, filters, metric definitions, returned values and displayed narrative. Not independent human audit or fresh database execution. Failed attempts count as incorrect; unit aliases are accepted when meaning is clear. Original report remains untouched.",
+  "records": [
+    {
+      "question_id": "D01",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Full snapshot COUNT(*) across all statuses; unique fact grain and verified many-to-one joins make count equivalent to distinct orders."
+    },
+    {
+      "question_id": "D02",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed gross profit summed in integer paise; INR conversion exact."
+    },
+    {
+      "question_id": "D03",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed discount amount divided by completed gross sales; correct weighted denominator."
+    },
+    {
+      "question_id": "D04",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed quantity, Online channel, full coverage."
+    },
+    {
+      "question_id": "D05",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed net sales / completed order count; North, calendar 2025, INR."
+    },
+    {
+      "question_id": "D06",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Completed net sales by region; exact paise and alphabetical order."
+    },
+    {
+      "question_id": "D07",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Correct product join, completed sales, descending sum and ascending ID tie-break, limit three."
+    },
+    {
+      "question_id": "D08",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Correct customer/product joins, Electronics filter, completed gross profit and segment ordering."
+    },
+    {
+      "question_id": "D09",
+      "semantic_review": false,
+      "numerical_answer_review": false,
+      "end_to_end_correct": false,
+      "semantic_assessable": false,
+      "appropriate_tool_selected": false,
+      "preferred_tool_selected": false,
+      "review_note": "HTTP 503 ServerError; no verifiable SQL or numerical result. Count unsuccessful; underlying intent not assessable. Separate retry succeeded, does not replace original."
+    },
+    {
+      "question_id": "D10",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Weighted gross margin, positive sales denominator, negative aggregate filter, ascending discount."
+    },
+    {
+      "question_id": "D11",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Monthly completed net sales CTE then cumulative window in chronological order; all 23 rows retained; narrative preview explicitly points to full table."
+    },
+    {
+      "question_id": "D12",
+      "semantic_review": true,
+      "numerical_answer_review": true,
+      "end_to_end_correct": true,
+      "semantic_assessable": true,
+      "appropriate_tool_selected": true,
+      "preferred_tool_selected": true,
+      "review_note": "Product dimension lookup by P020; ID, name, category correct."
+    }
+  ],
+  "summary": {
+    "semantic_accuracy": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "numerical_answer_accuracy": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "end_to_end_accuracy": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "appropriate_tool_selection": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "preferred_tool_selection": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "unassessable_semantics_count": 1,
+    "automated_summary": {
+      "planned": 12,
+      "attempted": 12,
+      "remaining": 0,
+      "first_analytical_execution_success": {
+        "numerator": 11,
+        "denominator": 12,
+        "pct": 91.67
+      },
+      "final_execution_success": {
+        "numerator": 11,
+        "denominator": 12,
+        "pct": 91.67
+      },
+      "result_values_match": {
+        "numerator": 11,
+        "denominator": 12,
+        "pct": 91.67
+      },
+      "structured_answer_fidelity": {
+        "numerator": 11,
+        "denominator": 12,
+        "pct": 91.67
+      },
+      "preferred_tool_selected": {
+        "numerator": 11,
+        "denominator": 12,
+        "pct": 91.67
+      },
+      "semantic_review_pending": 12,
+      "numerical_answer_review_pending": 12,
+      "end_to_end_accuracy": null,
+      "provider_or_workflow_errors": 1,
+      "correction_recovery": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "median_elapsed_seconds": 3.575,
+      "p95_elapsed_seconds_nearest_rank": 7.132,
+      "llm_requests_reported": 11,
+      "latency_note": "P95 is descriptive only for this small development sample; includes measured failed attempts."
+    },
+    "sum_elapsed_seconds": 49.465
+  },
+  "limitations": [
+    "Synthetic snapshot; finite benchmark; no claim of universal model accuracy.",
+    "Grouped percent and INR columns convey units through aliases; trailing decimal zeros may be omitted.",
+    "Numerical and semantic review is based on saved evidence, not fresh live execution."
+  ]
+}

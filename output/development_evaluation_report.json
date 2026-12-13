@@ -1,0 +1,2237 @@
+{
+  "version": "1.0",
+  "split": "development",
+  "configuration": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "max_calls": 4,
+    "artifacts": {
+      "requirements-lock.txt": "cca084eda7df50e2d52aabdfe4365e1a948e83302081789a6fb838201660f469",
+      "config/schema_dictionary.json": "8f6b693496ba48cb5ccbb6e47aa2e0349db39fbb28868571251c791451c05d0a",
+      "config/business_metrics.json": "06dba949926c72f54d5e292d6f919423748762a70394e081325dace083da7665",
+      "database/business_analytics.db": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "data/business_sales.csv": "d764953b41ea65d9e0ede20af07d180514368f2df4bf6b1d221d04bda51c6cc8",
+      "evaluation/text_to_sql_questions.json": "6091801ea6340a2c95c6b0aef7c361332cad70ab16363ca364bb76951370b218",
+      "python/assistant.py": "b571039311747a6405eb824e76e5fc40b26148331ec4a64396fdd386768658d4",
+      "python/llm_engine.py": "89496668a34d5a32cd856eae25da912f369398002c047dfc3880b427e4ca0c80",
+      "python/answer_grounding.py": "4de3bdd40e1f2e95fba3cf45c7a08c3d3707460bdedad1a4f80b694e9ef034fc",
+      "python/mcp_client.py": "98b0d7677f28f31b3b62ac3bd02d8929c635478b639a4febcc87874d8affba1f",
+      "python/mcp_server.py": "e84559af64da177d4a533c3509b2beb995b0765bdd340590026d3c49831672da",
+      "python/database_tools.py": "4ce4836a7f617bff7df298eff4ccb208d300260877dc34ecef68f6c0dcf1343c",
+      "python/sql_guardrails.py": "1b42da239a03d9012a7efcbe39a6aff71984be46f309e4d785330acc848f098f",
+      "python/evaluate_assistant.py": "84ffaa1cfbf869262b7257a71371eeb590f0ca6319951789069d72e8ab195d25"
+    },
+    "generation_settings": "Existing llm_engine.py; fingerprinted; no changes"
+  },
+  "created_at_utc": "2026-12-13T13:59:26.168044+00:00",
+  "records": [
+    {
+      "question_id": "D01",
+      "question": "How many orders across all statuses are in the dataset?",
+      "reference": {
+        "reference_sql": "SELECT COUNT(*) AS total_orders FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id",
+        "reference_parameters": [],
+        "expected_columns": [
+          "total_orders"
+        ],
+        "expected_rows": [
+          [
+            12000
+          ]
+        ],
+        "units": [
+          "orders"
+        ],
+        "expected_filters": {},
+        "interpretation": "Approved total_orders; completed orders only where required. Currency sums normalized to integer paise in evaluator."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "How many orders across all statuses are in the dataset?",
+        "tool_trace": [
+          {
+            "tool": "get_business_kpi",
+            "arguments": {
+              "metric_name": "total_orders"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 66.95
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "metric_id": "total_orders",
+          "value": 12000,
+          "unit": "orders",
+          "numerator": 12000,
+          "denominator": null,
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30"
+          },
+          "executed_sql": "SELECT COUNT(*), NULL FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_date BETWEEN ? AND ?",
+          "parameters": [
+            "2025-01-01",
+            "2026-11-30"
+          ],
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 1.167,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          1.095
+        ],
+        "mcp_startup_seconds": 2.161,
+        "workflow_elapsed_seconds": 4.636,
+        "server_pid": 15140,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "Total orders: 12,000 orders. Applied filters: start date = 2025-01-01, end date = 2026-11-30.",
+          "kind": "kpi",
+          "columns": [
+            "metric_id",
+            "value",
+            "unit"
+          ],
+          "rows": [
+            [
+              "total_orders",
+              12000,
+              "orders"
+            ]
+          ],
+          "definition": {
+            "metric_id": "total_orders",
+            "metric_name": "Total orders",
+            "aliases": [
+              "orders",
+              "order count"
+            ],
+            "definition": "Unique orders across all statuses.",
+            "formula": "COUNT(DISTINCT order_id)",
+            "required_tables": [
+              "fact_orders"
+            ],
+            "required_columns": [
+              "fact_orders.order_id"
+            ],
+            "included_statuses": [
+              "Completed",
+              "Cancelled",
+              "Returned"
+            ],
+            "excluded_statuses": [],
+            "denominator": null,
+            "unit": "orders",
+            "null_handling": "Return 0 for a valid empty slice.",
+            "supported_dimensions": [
+              "order_date",
+              "region",
+              "sales_channel",
+              "customer_segment",
+              "product_id",
+              "product_name",
+              "product_category",
+              "customer_id",
+              "discount_pct"
+            ],
+            "dimension_columns": {
+              "order_date": "fact_orders.order_date",
+              "region": "fact_orders.region",
+              "sales_channel": "fact_orders.sales_channel",
+              "customer_segment": "dim_customers.customer_segment",
+              "product_id": "fact_orders.product_id",
+              "product_name": "dim_products.product_name",
+              "product_category": "dim_products.product_category",
+              "customer_id": "fact_orders.customer_id",
+              "discount_pct": "fact_orders.discount_pct"
+            },
+            "dimension_join_paths": {
+              "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+              "product_name": "fact_orders.product_id = dim_products.product_id",
+              "product_category": "fact_orders.product_id = dim_products.product_id"
+            }
+          },
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30"
+          },
+          "numerator": 12000,
+          "denominator": null,
+          "limitations": [
+            "Result uses the approved simplified analytical accounting policy."
+          ]
+        },
+        "tables_used": [
+          "dim_customers",
+          "dim_products",
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "How many orders across all statuses are in the dataset?",
+          "previous_metric": "total_orders",
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30"
+          },
+          "first_returned_identifiers": {},
+          "returned_rows": null
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": true,
+        "preferred_tool_selected": true,
+        "actual_tool": "get_business_kpi",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 7.132,
+      "recorded_at_utc": "2026-12-13T13:59:33.776212+00:00"
+    },
+    {
+      "question_id": "D02",
+      "question": "What was overall gross profit from completed orders, in INR?",
+      "reference": {
+        "reference_sql": "SELECT COALESCE(SUM(f.gross_profit_paise),0) AS gross_profit FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed'",
+        "reference_parameters": [],
+        "expected_columns": [
+          "gross_profit"
+        ],
+        "expected_rows": [
+          [
+            2183809046
+          ]
+        ],
+        "units": [
+          "paise"
+        ],
+        "expected_filters": {},
+        "interpretation": "Approved gross_profit; completed orders only where required. Currency sums normalized to integer paise in evaluator."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "What was overall gross profit from completed orders, in INR?",
+        "tool_trace": [
+          {
+            "tool": "get_business_kpi",
+            "arguments": {
+              "metric_name": "gross_profit"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 55.242
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "metric_id": "gross_profit",
+          "value": "21838090.46",
+          "unit": "INR",
+          "numerator": 2183809046,
+          "denominator": null,
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30"
+          },
+          "executed_sql": "SELECT COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.gross_profit_paise ELSE 0 END),0), NULL FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_date BETWEEN ? AND ?",
+          "parameters": [
+            "2025-01-01",
+            "2026-11-30"
+          ],
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 0.89,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          0.834
+        ],
+        "mcp_startup_seconds": 2.304,
+        "workflow_elapsed_seconds": 3.509,
+        "server_pid": 14544,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "Gross profit: INR 21,838,090.46. Applied filters: start date = 2025-01-01, end date = 2026-11-30.",
+          "kind": "kpi",
+          "columns": [
+            "metric_id",
+            "value",
+            "unit"
+          ],
+          "rows": [
+            [
+              "gross_profit",
+              "21838090.46",
+              "INR"
+            ]
+          ],
+          "definition": {
+            "metric_id": "gross_profit",
+            "metric_name": "Gross profit",
+            "aliases": [
+              "profit",
+              "gross profit"
+            ],
+            "definition": "Completed net sales minus product costs, before overhead or tax.",
+            "formula": "SUM(gross_profit_paise)/100 after Completed filter",
+            "required_tables": [
+              "fact_orders"
+            ],
+            "required_columns": [
+              "fact_orders.gross_profit_paise",
+              "fact_orders.order_status"
+            ],
+            "included_statuses": [
+              "Completed"
+            ],
+            "excluded_statuses": [
+              "Cancelled",
+              "Returned"
+            ],
+            "denominator": null,
+            "unit": "INR",
+            "null_handling": "Return 0 for a valid empty slice.",
+            "supported_dimensions": [
+              "order_date",
+              "region",
+              "sales_channel",
+              "customer_segment",
+              "product_id",
+              "product_name",
+              "product_category",
+              "customer_id",
+              "discount_pct"
+            ],
+            "dimension_columns": {
+              "order_date": "fact_orders.order_date",
+              "region": "fact_orders.region",
+              "sales_channel": "fact_orders.sales_channel",
+              "customer_segment": "dim_customers.customer_segment",
+              "product_id": "fact_orders.product_id",
+              "product_name": "dim_products.product_name",
+              "product_category": "dim_products.product_category",
+              "customer_id": "fact_orders.customer_id",
+              "discount_pct": "fact_orders.discount_pct"
+            },
+            "dimension_join_paths": {
+              "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+              "product_name": "fact_orders.product_id = dim_products.product_id",
+              "product_category": "fact_orders.product_id = dim_products.product_id"
+            }
+          },
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30"
+          },
+          "numerator": 2183809046,
+          "denominator": null,
+          "limitations": [
+            "Result uses the approved simplified analytical accounting policy."
+          ]
+        },
+        "tables_used": [
+          "dim_customers",
+          "dim_products",
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "What was overall gross profit from completed orders, in INR?",
+          "previous_metric": "gross_profit",
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30"
+          },
+          "first_returned_identifiers": {},
+          "returned_rows": null
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": true,
+        "preferred_tool_selected": true,
+        "actual_tool": "get_business_kpi",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.521,
+      "recorded_at_utc": "2026-12-13T13:59:37.317111+00:00"
+    },
+    {
+      "question_id": "D03",
+      "question": "What is the overall weighted discount rate for completed orders, to two decimals?",
+      "reference": {
+        "reference_sql": "SELECT ROUND(100.0*SUM(f.discount_amount_paise)/NULLIF(SUM(f.gross_sales_paise),0),2) AS weighted_discount_rate_pct FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed'",
+        "reference_parameters": [],
+        "expected_columns": [
+          "weighted_discount_rate_pct"
+        ],
+        "expected_rows": [
+          [
+            10.77
+          ]
+        ],
+        "units": [
+          "percent"
+        ],
+        "expected_filters": {},
+        "interpretation": "Approved weighted_discount_rate_pct; completed orders only where required. Currency sums normalized to integer paise in evaluator."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "What is the overall weighted discount rate for completed orders, to two decimals?",
+        "tool_trace": [
+          {
+            "tool": "get_business_kpi",
+            "arguments": {
+              "metric_name": "weighted_discount_rate_pct"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 48.501
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "metric_id": "weighted_discount_rate_pct",
+          "value": "10.77",
+          "unit": "percent",
+          "numerator": 1441119665,
+          "denominator": 13386181718,
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30"
+          },
+          "executed_sql": "SELECT COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.discount_amount_paise ELSE 0 END),0), COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.gross_sales_paise ELSE 0 END),0) FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_date BETWEEN ? AND ?",
+          "parameters": [
+            "2025-01-01",
+            "2026-11-30"
+          ],
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 0.885,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          0.836
+        ],
+        "mcp_startup_seconds": 2.022,
+        "workflow_elapsed_seconds": 3.214,
+        "server_pid": 2180,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "Weighted discount rate: 10.77%. Applied filters: start date = 2025-01-01, end date = 2026-11-30.",
+          "kind": "kpi",
+          "columns": [
+            "metric_id",
+            "value",
+            "unit"
+          ],
+          "rows": [
+            [
+              "weighted_discount_rate_pct",
+              "10.77",
+              "percent"
+            ]
+          ],
+          "definition": {
+            "metric_id": "weighted_discount_rate_pct",
+            "metric_name": "Weighted discount rate",
+            "aliases": [
+              "discount rate",
+              "weighted discount"
+            ],
+            "definition": "Completed discount amount as a share of completed gross sales.",
+            "formula": "100*SUM(discount_amount_paise)/SUM(gross_sales_paise)",
+            "required_tables": [
+              "fact_orders"
+            ],
+            "required_columns": [
+              "fact_orders.discount_amount_paise",
+              "fact_orders.gross_sales_paise",
+              "fact_orders.order_status"
+            ],
+            "included_statuses": [
+              "Completed"
+            ],
+            "excluded_statuses": [
+              "Cancelled",
+              "Returned"
+            ],
+            "denominator": "Completed gross sales in paise",
+            "unit": "percent",
+            "null_handling": "Return null for zero denominator.",
+            "supported_dimensions": [
+              "order_date",
+              "region",
+              "sales_channel",
+              "customer_segment",
+              "product_id",
+              "product_name",
+              "product_category",
+              "customer_id",
+              "discount_pct"
+            ],
+            "dimension_columns": {
+              "order_date": "fact_orders.order_date",
+              "region": "fact_orders.region",
+              "sales_channel": "fact_orders.sales_channel",
+              "customer_segment": "dim_customers.customer_segment",
+              "product_id": "fact_orders.product_id",
+              "product_name": "dim_products.product_name",
+              "product_category": "dim_products.product_category",
+              "customer_id": "fact_orders.customer_id",
+              "discount_pct": "fact_orders.discount_pct"
+            },
+            "dimension_join_paths": {
+              "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+              "product_name": "fact_orders.product_id = dim_products.product_id",
+              "product_category": "fact_orders.product_id = dim_products.product_id"
+            }
+          },
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30"
+          },
+          "numerator": 1441119665,
+          "denominator": 13386181718,
+          "limitations": [
+            "Result uses the approved simplified analytical accounting policy."
+          ]
+        },
+        "tables_used": [
+          "dim_customers",
+          "dim_products",
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "What is the overall weighted discount rate for completed orders, to two decimals?",
+          "previous_metric": "weighted_discount_rate_pct",
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30"
+          },
+          "first_returned_identifiers": {},
+          "returned_rows": null
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": true,
+        "preferred_tool_selected": true,
+        "actual_tool": "get_business_kpi",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.226,
+      "recorded_at_utc": "2026-12-13T13:59:40.566093+00:00"
+    },
+    {
+      "question_id": "D04",
+      "question": "How many completed units were sold online?",
+      "reference": {
+        "reference_sql": "SELECT COALESCE(SUM(f.quantity),0) AS total_units_sold FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed' AND f.sales_channel=?",
+        "reference_parameters": [
+          "Online"
+        ],
+        "expected_columns": [
+          "total_units_sold"
+        ],
+        "expected_rows": [
+          [
+            26505
+          ]
+        ],
+        "units": [
+          "units"
+        ],
+        "expected_filters": {
+          "sales_channel": "Online"
+        },
+        "interpretation": "Approved total_units_sold; completed orders only where required. Currency sums normalized to integer paise in evaluator."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "How many completed units were sold online?",
+        "tool_trace": [
+          {
+            "tool": "get_business_kpi",
+            "arguments": {
+              "metric_name": "total_units_sold",
+              "sales_channel": "Online"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 50.536
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "metric_id": "total_units_sold",
+          "value": 26505,
+          "unit": "units",
+          "numerator": 26505,
+          "denominator": null,
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30",
+            "sales_channel": "Online"
+          },
+          "executed_sql": "SELECT COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.quantity ELSE 0 END),0), NULL FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_date BETWEEN ? AND ? AND f.sales_channel = ?",
+          "parameters": [
+            "2025-01-01",
+            "2026-11-30",
+            "Online"
+          ],
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 1.021,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          0.971
+        ],
+        "mcp_startup_seconds": 2.014,
+        "workflow_elapsed_seconds": 3.346,
+        "server_pid": 6848,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "Total units sold: 26,505 units. Applied filters: start date = 2025-01-01, end date = 2026-11-30, sales channel = Online.",
+          "kind": "kpi",
+          "columns": [
+            "metric_id",
+            "value",
+            "unit"
+          ],
+          "rows": [
+            [
+              "total_units_sold",
+              26505,
+              "units"
+            ]
+          ],
+          "definition": {
+            "metric_id": "total_units_sold",
+            "metric_name": "Total units sold",
+            "aliases": [
+              "units sold",
+              "sales quantity"
+            ],
+            "definition": "Units from completed orders.",
+            "formula": "SUM(quantity) after Completed filter",
+            "required_tables": [
+              "fact_orders"
+            ],
+            "required_columns": [
+              "fact_orders.quantity",
+              "fact_orders.order_status"
+            ],
+            "included_statuses": [
+              "Completed"
+            ],
+            "excluded_statuses": [
+              "Cancelled",
+              "Returned"
+            ],
+            "denominator": null,
+            "unit": "units",
+            "null_handling": "Return 0 for a valid empty slice.",
+            "supported_dimensions": [
+              "order_date",
+              "region",
+              "sales_channel",
+              "customer_segment",
+              "product_id",
+              "product_name",
+              "product_category",
+              "customer_id",
+              "discount_pct"
+            ],
+            "dimension_columns": {
+              "order_date": "fact_orders.order_date",
+              "region": "fact_orders.region",
+              "sales_channel": "fact_orders.sales_channel",
+              "customer_segment": "dim_customers.customer_segment",
+              "product_id": "fact_orders.product_id",
+              "product_name": "dim_products.product_name",
+              "product_category": "dim_products.product_category",
+              "customer_id": "fact_orders.customer_id",
+              "discount_pct": "fact_orders.discount_pct"
+            },
+            "dimension_join_paths": {
+              "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+              "product_name": "fact_orders.product_id = dim_products.product_id",
+              "product_category": "fact_orders.product_id = dim_products.product_id"
+            }
+          },
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30",
+            "sales_channel": "Online"
+          },
+          "numerator": 26505,
+          "denominator": null,
+          "limitations": [
+            "Result uses the approved simplified analytical accounting policy."
+          ]
+        },
+        "tables_used": [
+          "dim_customers",
+          "dim_products",
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "How many completed units were sold online?",
+          "previous_metric": "total_units_sold",
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30",
+            "sales_channel": "Online"
+          },
+          "first_returned_identifiers": {},
+          "returned_rows": null
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": true,
+        "preferred_tool_selected": true,
+        "actual_tool": "get_business_kpi",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.357,
+      "recorded_at_utc": "2026-12-13T13:59:43.940722+00:00"
+    },
+    {
+      "question_id": "D05",
+      "question": "What is the average order value for completed orders in North during 2025, in INR to two decimals?",
+      "reference": {
+        "reference_sql": "SELECT ROUND(SUM(f.net_sales_paise)/100.0/NULLIF(COUNT(*),0),2) AS average_order_value FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed' AND f.region=? AND f.order_date>=? AND f.order_date<=?",
+        "reference_parameters": [
+          "North",
+          "2025-01-01",
+          "2025-12-31"
+        ],
+        "expected_columns": [
+          "average_order_value"
+        ],
+        "expected_rows": [
+          [
+            11290.55
+          ]
+        ],
+        "units": [
+          "INR"
+        ],
+        "expected_filters": {
+          "region": "North",
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "interpretation": "Approved average_order_value; completed orders only where required. Currency sums normalized to integer paise in evaluator."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "What is the average order value for completed orders in North during 2025, in INR to two decimals?",
+        "tool_trace": [
+          {
+            "tool": "get_business_kpi",
+            "arguments": {
+              "metric_name": "average_order_value",
+              "start_date": "2025-01-01",
+              "end_date": "2025-12-31",
+              "region": "North"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 38.783
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "metric_id": "average_order_value",
+          "value": "11290.55",
+          "unit": "INR",
+          "numerator": 1315349411,
+          "denominator": 1165,
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2025-12-31",
+            "region": "North"
+          },
+          "executed_sql": "SELECT COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.net_sales_paise ELSE 0 END),0), COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN 1 ELSE 0 END),0) FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_date BETWEEN ? AND ? AND f.region = ?",
+          "parameters": [
+            "2025-01-01",
+            "2025-12-31",
+            "North"
+          ],
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 1.507,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          1.468
+        ],
+        "mcp_startup_seconds": 2.019,
+        "workflow_elapsed_seconds": 3.83,
+        "server_pid": 1956,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "Average order value: INR 11,290.55. Applied filters: start date = 2025-01-01, end date = 2025-12-31, region = North.",
+          "kind": "kpi",
+          "columns": [
+            "metric_id",
+            "value",
+            "unit"
+          ],
+          "rows": [
+            [
+              "average_order_value",
+              "11290.55",
+              "INR"
+            ]
+          ],
+          "definition": {
+            "metric_id": "average_order_value",
+            "metric_name": "Average order value",
+            "aliases": [
+              "AOV",
+              "average order value"
+            ],
+            "definition": "Completed net sales per completed order.",
+            "formula": "SUM(net_sales_paise)/(100*COUNT(DISTINCT order_id))",
+            "required_tables": [
+              "fact_orders"
+            ],
+            "required_columns": [
+              "fact_orders.net_sales_paise",
+              "fact_orders.order_id",
+              "fact_orders.order_status"
+            ],
+            "included_statuses": [
+              "Completed"
+            ],
+            "excluded_statuses": [
+              "Cancelled",
+              "Returned"
+            ],
+            "denominator": "Completed orders",
+            "unit": "INR",
+            "null_handling": "Return null for zero denominator.",
+            "supported_dimensions": [
+              "order_date",
+              "region",
+              "sales_channel",
+              "customer_segment",
+              "product_id",
+              "product_name",
+              "product_category",
+              "customer_id",
+              "discount_pct"
+            ],
+            "dimension_columns": {
+              "order_date": "fact_orders.order_date",
+              "region": "fact_orders.region",
+              "sales_channel": "fact_orders.sales_channel",
+              "customer_segment": "dim_customers.customer_segment",
+              "product_id": "fact_orders.product_id",
+              "product_name": "dim_products.product_name",
+              "product_category": "dim_products.product_category",
+              "customer_id": "fact_orders.customer_id",
+              "discount_pct": "fact_orders.discount_pct"
+            },
+            "dimension_join_paths": {
+              "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+              "product_name": "fact_orders.product_id = dim_products.product_id",
+              "product_category": "fact_orders.product_id = dim_products.product_id"
+            }
+          },
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2025-12-31",
+            "region": "North"
+          },
+          "numerator": 1315349411,
+          "denominator": 1165,
+          "limitations": [
+            "Result uses the approved simplified analytical accounting policy."
+          ]
+        },
+        "tables_used": [
+          "dim_customers",
+          "dim_products",
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "What is the average order value for completed orders in North during 2025, in INR to two decimals?",
+          "previous_metric": "average_order_value",
+          "filters": {
+            "start_date": "2025-01-01",
+            "end_date": "2025-12-31",
+            "region": "North"
+          },
+          "first_returned_identifiers": {},
+          "returned_rows": null
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": true,
+        "preferred_tool_selected": true,
+        "actual_tool": "get_business_kpi",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.841,
+      "recorded_at_utc": "2026-12-13T13:59:47.799189+00:00"
+    },
+    {
+      "question_id": "D06",
+      "question": "Show completed net sales by region in integer paise, region alphabetical. Return region and net sales only.",
+      "reference": {
+        "reference_sql": "SELECT f.region AS region, SUM(f.net_sales_paise) AS net_sales_paise FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed' GROUP BY f.region ORDER BY region ASC",
+        "reference_parameters": [],
+        "expected_columns": [
+          "region",
+          "net_sales_paise"
+        ],
+        "expected_rows": [
+          [
+            "Central",
+            1700353356
+          ],
+          [
+            "East",
+            1647753796
+          ],
+          [
+            "North",
+            2630677853
+          ],
+          [
+            "South",
+            2758190605
+          ],
+          [
+            "West",
+            3208086443
+          ]
+        ],
+        "units": [
+          "label",
+          "paise"
+        ],
+        "expected_filters": {},
+        "interpretation": "Show completed net sales by region in integer paise, region alphabetical. Return region and net sales only."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "Show completed net sales by region in integer paise, region alphabetical. Return region and net sales only.",
+        "tool_trace": [
+          {
+            "tool": "execute_readonly_sql",
+            "arguments": {
+              "query": "SELECT region, SUM(net_sales_paise) AS net_sales_paise FROM fact_orders WHERE order_status = 'Completed' GROUP BY region ORDER BY region ASC"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 134.44
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "executed_sql": "SELECT region, SUM(net_sales_paise) AS net_sales_paise FROM fact_orders WHERE order_status = 'Completed' GROUP BY region ORDER BY region ASC",
+          "columns": [
+            "region",
+            "net_sales_paise"
+          ],
+          "rows": [
+            [
+              "Central",
+              1700353356
+            ],
+            [
+              "East",
+              1647753796
+            ],
+            [
+              "North",
+              2630677853
+            ],
+            [
+              "South",
+              2758190605
+            ],
+            [
+              "West",
+              3208086443
+            ]
+          ],
+          "row_count": 5,
+          "truncated": false,
+          "duration_ms": 14.275,
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 1.13,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          0.994
+        ],
+        "mcp_startup_seconds": 2.016,
+        "workflow_elapsed_seconds": 3.466,
+        "server_pid": 14388,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "The query returned 5 rows. region: Central, net_sales_paise: 1700353356 paise (INR 17,003,533.56); region: East, net_sales_paise: 1647753796 paise (INR 16,477,537.96); region: North, net_sales_paise: 2630677853 paise (INR 26,306,778.53); region: South, net_sales_paise: 2758190605 paise (INR 27,581,906.05); region: West, net_sales_paise: 3208086443 paise (INR 32,080,864.43).",
+          "kind": "table",
+          "columns": [
+            "region",
+            "net_sales_paise"
+          ],
+          "rows": [
+            [
+              "Central",
+              1700353356
+            ],
+            [
+              "East",
+              1647753796
+            ],
+            [
+              "North",
+              2630677853
+            ],
+            [
+              "South",
+              2758190605
+            ],
+            [
+              "West",
+              3208086443
+            ]
+          ],
+          "row_count": 5,
+          "truncated": false,
+          "limitations": [
+            "Custom SQL result: review the executed SQL for metric definitions, joins, dates and filters. Execution success alone does not establish business-semantic accuracy."
+          ]
+        },
+        "tables_used": [
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "Show completed net sales by region in integer paise, region alphabetical. Return region and net sales only.",
+          "previous_metric": null,
+          "filters": {},
+          "first_returned_identifiers": {
+            "region": "Central"
+          },
+          "returned_rows": 5
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": null,
+        "preferred_tool_selected": true,
+        "actual_tool": "execute_readonly_sql",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.48,
+      "recorded_at_utc": "2026-12-13T13:59:51.298579+00:00"
+    },
+    {
+      "question_id": "D07",
+      "question": "Rank the top three products by completed net sales in integer paise, descending sales then product ID ascending. Return product ID and sales.",
+      "reference": {
+        "reference_sql": "SELECT f.product_id AS product_id, SUM(f.net_sales_paise) AS net_sales_paise FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed' GROUP BY f.product_id ORDER BY net_sales_paise DESC,product_id ASC LIMIT 3",
+        "reference_parameters": [],
+        "expected_columns": [
+          "product_id",
+          "net_sales_paise"
+        ],
+        "expected_rows": [
+          [
+            "P002",
+            748135556
+          ],
+          [
+            "P014",
+            677269606
+          ],
+          [
+            "P019",
+            675416772
+          ]
+        ],
+        "units": [
+          "label",
+          "paise"
+        ],
+        "expected_filters": {},
+        "interpretation": "Rank the top three products by completed net sales in integer paise, descending sales then product ID ascending. Return product ID and sales."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "Rank the top three products by completed net sales in integer paise, descending sales then product ID ascending. Return product ID and sales.",
+        "tool_trace": [
+          {
+            "tool": "execute_readonly_sql",
+            "arguments": {
+              "query": "SELECT t2.product_id, SUM(t1.net_sales_paise) AS net_sales_paise FROM fact_orders AS t1 JOIN dim_products AS t2 ON t1.product_id = t2.product_id WHERE t1.order_status = 'Completed' GROUP BY t2.product_id ORDER BY net_sales_paise DESC, t2.product_id ASC LIMIT 3"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 130.473
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "executed_sql": "SELECT t2.product_id, SUM(t1.net_sales_paise) AS net_sales_paise FROM fact_orders AS t1 JOIN dim_products AS t2 ON t1.product_id = t2.product_id WHERE t1.order_status = 'Completed' GROUP BY t2.product_id ORDER BY net_sales_paise DESC, t2.product_id ASC LIMIT 3",
+          "columns": [
+            "product_id",
+            "net_sales_paise"
+          ],
+          "rows": [
+            [
+              "P002",
+              748135556
+            ],
+            [
+              "P014",
+              677269606
+            ],
+            [
+              "P019",
+              675416772
+            ]
+          ],
+          "row_count": 3,
+          "truncated": false,
+          "duration_ms": 11.794,
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 1.291,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          1.16
+        ],
+        "mcp_startup_seconds": 2.007,
+        "workflow_elapsed_seconds": 3.62,
+        "server_pid": 14756,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "The query returned 3 rows. product_id: P002, net_sales_paise: 748135556 paise (INR 7,481,355.56); product_id: P014, net_sales_paise: 677269606 paise (INR 6,772,696.06); product_id: P019, net_sales_paise: 675416772 paise (INR 6,754,167.72).",
+          "kind": "table",
+          "columns": [
+            "product_id",
+            "net_sales_paise"
+          ],
+          "rows": [
+            [
+              "P002",
+              748135556
+            ],
+            [
+              "P014",
+              677269606
+            ],
+            [
+              "P019",
+              675416772
+            ]
+          ],
+          "row_count": 3,
+          "truncated": false,
+          "limitations": [
+            "Custom SQL result: review the executed SQL for metric definitions, joins, dates and filters. Execution success alone does not establish business-semantic accuracy."
+          ]
+        },
+        "tables_used": [
+          "dim_products",
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "Rank the top three products by completed net sales in integer paise, descending sales then product ID ascending. Return product ID and sales.",
+          "previous_metric": null,
+          "filters": {},
+          "first_returned_identifiers": {
+            "product_id": "P002"
+          },
+          "returned_rows": 3
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": null,
+        "preferred_tool_selected": true,
+        "actual_tool": "execute_readonly_sql",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.63,
+      "recorded_at_utc": "2026-12-13T13:59:54.946556+00:00"
+    },
+    {
+      "question_id": "D08",
+      "question": "Return customer segment and completed gross profit in integer paise for Electronics, ordered by segment alphabetically.",
+      "reference": {
+        "reference_sql": "SELECT c.customer_segment AS customer_segment, SUM(f.gross_profit_paise) AS gross_profit_paise FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed' AND p.product_category=? GROUP BY c.customer_segment ORDER BY customer_segment ASC",
+        "reference_parameters": [
+          "Electronics"
+        ],
+        "expected_columns": [
+          "customer_segment",
+          "gross_profit_paise"
+        ],
+        "expected_rows": [
+          [
+            "Corporate",
+            77348123
+          ],
+          [
+            "Retail",
+            47073714
+          ],
+          [
+            "Small Business",
+            133922063
+          ],
+          [
+            "Wholesale",
+            110936766
+          ]
+        ],
+        "units": [
+          "label",
+          "paise"
+        ],
+        "expected_filters": {
+          "product_category": "Electronics"
+        },
+        "interpretation": "Return customer segment and completed gross profit in integer paise for Electronics, ordered by segment alphabetically."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "Return customer segment and completed gross profit in integer paise for Electronics, ordered by segment alphabetically.",
+        "tool_trace": [
+          {
+            "tool": "execute_readonly_sql",
+            "arguments": {
+              "query": "SELECT c.customer_segment, SUM(o.gross_profit_paise) AS gross_profit_paise FROM fact_orders o JOIN dim_customers c ON o.customer_id = c.customer_id JOIN dim_products p ON o.product_id = p.product_id WHERE o.order_status = 'Completed' AND p.product_category = 'Electronics' GROUP BY c.customer_segment ORDER BY c.customer_segment ASC"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 135.231
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "executed_sql": "SELECT c.customer_segment, SUM(o.gross_profit_paise) AS gross_profit_paise FROM fact_orders o JOIN dim_customers c ON o.customer_id = c.customer_id JOIN dim_products p ON o.product_id = p.product_id WHERE o.order_status = 'Completed' AND p.product_category = 'Electronics' GROUP BY c.customer_segment ORDER BY c.customer_segment ASC",
+          "columns": [
+            "customer_segment",
+            "gross_profit_paise"
+          ],
+          "rows": [
+            [
+              "Corporate",
+              77348123
+            ],
+            [
+              "Retail",
+              47073714
+            ],
+            [
+              "Small Business",
+              133922063
+            ],
+            [
+              "Wholesale",
+              110936766
+            ]
+          ],
+          "row_count": 4,
+          "truncated": false,
+          "duration_ms": 12.51,
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 1.181,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          1.046
+        ],
+        "mcp_startup_seconds": 1.992,
+        "workflow_elapsed_seconds": 3.503,
+        "server_pid": 6720,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "The query returned 4 rows. customer_segment: Corporate, gross_profit_paise: 77348123 paise (INR 773,481.23); customer_segment: Retail, gross_profit_paise: 47073714 paise (INR 470,737.14); customer_segment: Small Business, gross_profit_paise: 133922063 paise (INR 1,339,220.63); customer_segment: Wholesale, gross_profit_paise: 110936766 paise (INR 1,109,367.66).",
+          "kind": "table",
+          "columns": [
+            "customer_segment",
+            "gross_profit_paise"
+          ],
+          "rows": [
+            [
+              "Corporate",
+              77348123
+            ],
+            [
+              "Retail",
+              47073714
+            ],
+            [
+              "Small Business",
+              133922063
+            ],
+            [
+              "Wholesale",
+              110936766
+            ]
+          ],
+          "row_count": 4,
+          "truncated": false,
+          "limitations": [
+            "Custom SQL result: review the executed SQL for metric definitions, joins, dates and filters. Execution success alone does not establish business-semantic accuracy."
+          ]
+        },
+        "tables_used": [
+          "dim_customers",
+          "dim_products",
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "Return customer segment and completed gross profit in integer paise for Electronics, ordered by segment alphabetically.",
+          "previous_metric": null,
+          "filters": {},
+          "first_returned_identifiers": {
+            "customer_segment": "Corporate"
+          },
+          "returned_rows": 4
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": null,
+        "preferred_tool_selected": true,
+        "actual_tool": "execute_readonly_sql",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.513,
+      "recorded_at_utc": "2026-12-13T13:59:58.477925+00:00"
+    },
+    {
+      "question_id": "D09",
+      "question": "For all regions, calculate completed net sales growth for January\u2013November 2026 versus January\u2013November 2025, rounded to two decimals. Return one growth percentage.",
+      "reference": {
+        "reference_sql": "WITH totals AS (SELECT SUM(CASE WHEN f.order_date BETWEEN '2026-01-01' AND '2026-11-30' THEN f.net_sales_paise ELSE 0 END) AS curr, SUM(CASE WHEN f.order_date BETWEEN '2025-01-01' AND '2025-11-30' THEN f.net_sales_paise ELSE 0 END) AS prior FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed') SELECT ROUND(100.0*(curr-prior)/NULLIF(prior,0),2) AS sales_growth_pct FROM totals",
+        "reference_parameters": [],
+        "expected_columns": [
+          "sales_growth_pct"
+        ],
+        "expected_rows": [
+          [
+            21.59
+          ]
+        ],
+        "units": [
+          "percent"
+        ],
+        "expected_filters": {
+          "current": [
+            "2026-01-01",
+            "2026-11-30"
+          ],
+          "prior": [
+            "2025-01-01",
+            "2025-11-30"
+          ]
+        },
+        "interpretation": "For all regions, calculate completed net sales growth for January\u2013November 2026 versus January\u2013November 2025, rounded to two decimals. Return one growth percentage."
+      },
+      "outcome": {
+        "status": "error",
+        "error_code": "PROVIDER_OR_WORKFLOW_ERROR",
+        "question": "For all regions, calculate completed net sales growth for January\u2013November 2026 versus January\u2013November 2025, rounded to two decimals. Return one growth percentage.",
+        "result": null,
+        "errors": [
+          {
+            "type": "ServerError",
+            "code": 503
+          }
+        ],
+        "context": null,
+        "answer": {
+          "text": "The AI or MCP workflow could not complete. No analytical answer is available.",
+          "kind": "unavailable",
+          "columns": [],
+          "rows": [],
+          "limitations": []
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": false,
+        "final_execution_success": false,
+        "result_values_match": false,
+        "structured_answer_fidelity": false,
+        "deterministic_filters_match": null,
+        "preferred_tool_selected": false,
+        "actual_tool": null,
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": false,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.743,
+      "recorded_at_utc": "2026-12-13T14:00:02.240759+00:00"
+    },
+    {
+      "question_id": "D10",
+      "question": "Show only discount levels with negative aggregate completed gross margin. Return discount percentage and margin rounded to two decimals, ascending discount.",
+      "reference": {
+        "reference_sql": "SELECT f.discount_pct AS discount_pct, ROUND(100.0*SUM(f.gross_profit_paise)/NULLIF(SUM(f.net_sales_paise),0),2) AS gross_margin_pct FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed' GROUP BY f.discount_pct HAVING SUM(f.gross_profit_paise)<0 ORDER BY discount_pct ASC",
+        "reference_parameters": [],
+        "expected_columns": [
+          "discount_pct",
+          "gross_margin_pct"
+        ],
+        "expected_rows": [
+          [
+            30,
+            -3.5
+          ],
+          [
+            35,
+            -13.47
+          ]
+        ],
+        "units": [
+          "label",
+          "percent"
+        ],
+        "expected_filters": {},
+        "interpretation": "Show only discount levels with negative aggregate completed gross margin. Return discount percentage and margin rounded to two decimals, ascending discount."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "Show only discount levels with negative aggregate completed gross margin. Return discount percentage and margin rounded to two decimals, ascending discount.",
+        "tool_trace": [
+          {
+            "tool": "execute_readonly_sql",
+            "arguments": {
+              "query": "SELECT discount_pct, ROUND(100.0 * SUM(gross_profit_paise) / SUM(net_sales_paise), 2) AS gross_margin_pct FROM fact_orders WHERE order_status = 'Completed' GROUP BY discount_pct HAVING SUM(net_sales_paise) > 0 AND (100.0 * SUM(gross_profit_paise) / SUM(net_sales_paise)) < 0 ORDER BY discount_pct ASC;"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 135.898
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "executed_sql": "SELECT discount_pct, ROUND(100.0 * SUM(gross_profit_paise) / SUM(net_sales_paise), 2) AS gross_margin_pct FROM fact_orders WHERE order_status = 'Completed' GROUP BY discount_pct HAVING SUM(net_sales_paise) > 0 AND (100.0 * SUM(gross_profit_paise) / SUM(net_sales_paise)) < 0 ORDER BY discount_pct ASC;",
+          "columns": [
+            "discount_pct",
+            "gross_margin_pct"
+          ],
+          "rows": [
+            [
+              30,
+              -3.5
+            ],
+            [
+              35,
+              -13.47
+            ]
+          ],
+          "row_count": 2,
+          "truncated": false,
+          "duration_ms": 15.759,
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 1.461,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          1.319
+        ],
+        "mcp_startup_seconds": 2.043,
+        "workflow_elapsed_seconds": 4.452,
+        "server_pid": 11724,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "The query returned 2 rows. discount_pct: 30, gross_margin_pct: -3.5; discount_pct: 35, gross_margin_pct: -13.47.",
+          "kind": "table",
+          "columns": [
+            "discount_pct",
+            "gross_margin_pct"
+          ],
+          "rows": [
+            [
+              30,
+              -3.5
+            ],
+            [
+              35,
+              -13.47
+            ]
+          ],
+          "row_count": 2,
+          "truncated": false,
+          "limitations": [
+            "Custom SQL result: review the executed SQL for metric definitions, joins, dates and filters. Execution success alone does not establish business-semantic accuracy."
+          ]
+        },
+        "tables_used": [
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "Show only discount levels with negative aggregate completed gross margin. Return discount percentage and margin rounded to two decimals, ascending discount.",
+          "previous_metric": null,
+          "filters": {},
+          "first_returned_identifiers": {},
+          "returned_rows": 2
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": null,
+        "preferred_tool_selected": true,
+        "actual_tool": "execute_readonly_sql",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 6.783,
+      "recorded_at_utc": "2026-12-13T14:03:19.925462+00:00"
+    },
+    {
+      "question_id": "D11",
+      "question": "Show cumulative completed net sales in integer paise by month for all regions, across all available dates. Return month YYYY-MM and cumulative sales, chronological order.",
+      "reference": {
+        "reference_sql": "WITH monthly AS (SELECT substr(f.order_date,1,7) AS month,SUM(f.net_sales_paise) AS sales FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_status='Completed' GROUP BY month) SELECT month,SUM(sales) OVER (ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_sales_paise FROM monthly ORDER BY month",
+        "reference_parameters": [],
+        "expected_columns": [
+          "month",
+          "cumulative_sales_paise"
+        ],
+        "expected_rows": [
+          [
+            "2025-01",
+            388467863
+          ],
+          [
+            "2025-02",
+            716523679
+          ],
+          [
+            "2025-03",
+            1158014640
+          ],
+          [
+            "2025-04",
+            1601879033
+          ],
+          [
+            "2025-05",
+            2078011686
+          ],
+          [
+            "2025-06",
+            2528010743
+          ],
+          [
+            "2025-07",
+            2925494184
+          ],
+          [
+            "2025-08",
+            3387141304
+          ],
+          [
+            "2025-09",
+            3941058871
+          ],
+          [
+            "2025-10",
+            4475016169
+          ],
+          [
+            "2025-11",
+            5110017779
+          ],
+          [
+            "2025-12",
+            5732044278
+          ],
+          [
+            "2026-01",
+            6256257561
+          ],
+          [
+            "2026-02",
+            6771186583
+          ],
+          [
+            "2026-03",
+            7313815944
+          ],
+          [
+            "2026-04",
+            7785715560
+          ],
+          [
+            "2026-05",
+            8295374963
+          ],
+          [
+            "2026-06",
+            8815618444
+          ],
+          [
+            "2026-07",
+            9344662604
+          ],
+          [
+            "2026-08",
+            9896950567
+          ],
+          [
+            "2026-09",
+            10563926671
+          ],
+          [
+            "2026-10",
+            11278859158
+          ],
+          [
+            "2026-11",
+            11945062053
+          ]
+        ],
+        "units": [
+          "label",
+          "paise"
+        ],
+        "expected_filters": {},
+        "interpretation": "Show cumulative completed net sales in integer paise by month for all regions, across all available dates. Return month YYYY-MM and cumulative sales, chronological order."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "Show cumulative completed net sales in integer paise by month for all regions, across all available dates. Return month YYYY-MM and cumulative sales, chronological order.",
+        "tool_trace": [
+          {
+            "tool": "execute_readonly_sql",
+            "arguments": {
+              "query": "\nWITH monthly_sales AS (\n  SELECT \n    strftime('%Y-%m', order_date) AS month,\n    SUM(net_sales_paise) AS monthly_net_sales_paise\n  FROM fact_orders\n  WHERE order_status = 'Completed'\n  GROUP BY strftime('%Y-%m', order_date)\n)\nSELECT \n  month,\n  SUM(monthly_net_sales_paise) OVER (ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_sales_paise\nFROM monthly_sales\nORDER BY month ASC;\n"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 151.933
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "executed_sql": "WITH monthly_sales AS (\n  SELECT \n    strftime('%Y-%m', order_date) AS month,\n    SUM(net_sales_paise) AS monthly_net_sales_paise\n  FROM fact_orders\n  WHERE order_status = 'Completed'\n  GROUP BY strftime('%Y-%m', order_date)\n)\nSELECT \n  month,\n  SUM(monthly_net_sales_paise) OVER (ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_sales_paise\nFROM monthly_sales\nORDER BY month ASC;",
+          "columns": [
+            "month",
+            "cumulative_sales_paise"
+          ],
+          "rows": [
+            [
+              "2025-01",
+              388467863
+            ],
+            [
+              "2025-02",
+              716523679
+            ],
+            [
+              "2025-03",
+              1158014640
+            ],
+            [
+              "2025-04",
+              1601879033
+            ],
+            [
+              "2025-05",
+              2078011686
+            ],
+            [
+              "2025-06",
+              2528010743
+            ],
+            [
+              "2025-07",
+              2925494184
+            ],
+            [
+              "2025-08",
+              3387141304
+            ],
+            [
+              "2025-09",
+              3941058871
+            ],
+            [
+              "2025-10",
+              4475016169
+            ],
+            [
+              "2025-11",
+              5110017779
+            ],
+            [
+              "2025-12",
+              5732044278
+            ],
+            [
+              "2026-01",
+              6256257561
+            ],
+            [
+              "2026-02",
+              6771186583
+            ],
+            [
+              "2026-03",
+              7313815944
+            ],
+            [
+              "2026-04",
+              7785715560
+            ],
+            [
+              "2026-05",
+              8295374963
+            ],
+            [
+              "2026-06",
+              8815618444
+            ],
+            [
+              "2026-07",
+              9344662604
+            ],
+            [
+              "2026-08",
+              9896950567
+            ],
+            [
+              "2026-09",
+              10563926671
+            ],
+            [
+              "2026-10",
+              11278859158
+            ],
+            [
+              "2026-11",
+              11945062053
+            ]
+          ],
+          "row_count": 23,
+          "truncated": false,
+          "duration_ms": 29.639,
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 1.445,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          1.293
+        ],
+        "mcp_startup_seconds": 2.032,
+        "workflow_elapsed_seconds": 3.801,
+        "server_pid": 14592,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "The query returned 23 rows. month: 2025-01, cumulative_sales_paise: 388467863 paise (INR 3,884,678.63); month: 2025-02, cumulative_sales_paise: 716523679 paise (INR 7,165,236.79); month: 2025-03, cumulative_sales_paise: 1158014640 paise (INR 11,580,146.40); month: 2025-04, cumulative_sales_paise: 1601879033 paise (INR 16,018,790.33); month: 2025-05, cumulative_sales_paise: 2078011686 paise (INR 20,780,116.86). See the result table for all returned rows.",
+          "kind": "table",
+          "columns": [
+            "month",
+            "cumulative_sales_paise"
+          ],
+          "rows": [
+            [
+              "2025-01",
+              388467863
+            ],
+            [
+              "2025-02",
+              716523679
+            ],
+            [
+              "2025-03",
+              1158014640
+            ],
+            [
+              "2025-04",
+              1601879033
+            ],
+            [
+              "2025-05",
+              2078011686
+            ],
+            [
+              "2025-06",
+              2528010743
+            ],
+            [
+              "2025-07",
+              2925494184
+            ],
+            [
+              "2025-08",
+              3387141304
+            ],
+            [
+              "2025-09",
+              3941058871
+            ],
+            [
+              "2025-10",
+              4475016169
+            ],
+            [
+              "2025-11",
+              5110017779
+            ],
+            [
+              "2025-12",
+              5732044278
+            ],
+            [
+              "2026-01",
+              6256257561
+            ],
+            [
+              "2026-02",
+              6771186583
+            ],
+            [
+              "2026-03",
+              7313815944
+            ],
+            [
+              "2026-04",
+              7785715560
+            ],
+            [
+              "2026-05",
+              8295374963
+            ],
+            [
+              "2026-06",
+              8815618444
+            ],
+            [
+              "2026-07",
+              9344662604
+            ],
+            [
+              "2026-08",
+              9896950567
+            ],
+            [
+              "2026-09",
+              10563926671
+            ],
+            [
+              "2026-10",
+              11278859158
+            ],
+            [
+              "2026-11",
+              11945062053
+            ]
+          ],
+          "row_count": 23,
+          "truncated": false,
+          "limitations": [
+            "Custom SQL result: review the executed SQL for metric definitions, joins, dates and filters. Execution success alone does not establish business-semantic accuracy."
+          ]
+        },
+        "tables_used": [
+          "fact_orders"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "Show cumulative completed net sales in integer paise by month for all regions, across all available dates. Return month YYYY-MM and cumulative sales, chronological order.",
+          "previous_metric": null,
+          "filters": {},
+          "first_returned_identifiers": {},
+          "returned_rows": 23
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": null,
+        "preferred_tool_selected": true,
+        "actual_tool": "execute_readonly_sql",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.811,
+      "recorded_at_utc": "2026-12-13T14:03:23.755397+00:00"
+    },
+    {
+      "question_id": "D12",
+      "question": "What are the product ID, name and category of P020? Return those three columns.",
+      "reference": {
+        "reference_sql": "SELECT product_id,product_name,product_category FROM dim_products WHERE product_id=?",
+        "reference_parameters": [
+          "P020"
+        ],
+        "expected_columns": [
+          "product_id",
+          "product_name",
+          "product_category"
+        ],
+        "expected_rows": [
+          [
+            "P020",
+            "Soap Pack",
+            "Personal Care"
+          ]
+        ],
+        "units": [
+          "label",
+          "label",
+          "label"
+        ],
+        "expected_filters": {
+          "product_id": "P020"
+        },
+        "interpretation": "What are the product ID, name and category of P020? Return those three columns."
+      },
+      "outcome": {
+        "status": "ok",
+        "error_code": null,
+        "question": "What are the product ID, name and category of P020? Return those three columns.",
+        "tool_trace": [
+          {
+            "tool": "execute_readonly_sql",
+            "arguments": {
+              "query": "SELECT p.product_id, p.product_name, p.product_category FROM dim_products p WHERE p.product_id = 'P020';"
+            },
+            "status": "ok",
+            "error_code": null,
+            "duration_ms": 122.319
+          }
+        ],
+        "result": {
+          "status": "ok",
+          "executed_sql": "SELECT p.product_id, p.product_name, p.product_category FROM dim_products p WHERE p.product_id = 'P020';",
+          "columns": [
+            "product_id",
+            "product_name",
+            "product_category"
+          ],
+          "rows": [
+            [
+              "P020",
+              "Soap Pack",
+              "Personal Care"
+            ]
+          ],
+          "row_count": 1,
+          "truncated": false,
+          "duration_ms": 1.256,
+          "error_code": null,
+          "message": null,
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+        },
+        "llm_requests": 1,
+        "tool_calls": 1,
+        "latency_seconds": 1.083,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "correction_attempts": 0,
+        "argument_repair_attempts": 0,
+        "routing_recovery_attempts": 0,
+        "argument_diagnostics": [],
+        "provider_request_seconds": [
+          0.961
+        ],
+        "mcp_startup_seconds": 2.011,
+        "workflow_elapsed_seconds": 3.418,
+        "server_pid": 15196,
+        "protocol_version": "2025-11-25",
+        "server_terminated": true,
+        "database_unchanged": true,
+        "answer": {
+          "text": "The query returned 1 rows. product_id: P020, product_name: Soap Pack, product_category: Personal Care.",
+          "kind": "table",
+          "columns": [
+            "product_id",
+            "product_name",
+            "product_category"
+          ],
+          "rows": [
+            [
+              "P020",
+              "Soap Pack",
+              "Personal Care"
+            ]
+          ],
+          "row_count": 1,
+          "truncated": false,
+          "limitations": [
+            "Custom SQL result: review the executed SQL for metric definitions, joins, dates and filters. Execution success alone does not establish business-semantic accuracy."
+          ]
+        },
+        "tables_used": [
+          "dim_products"
+        ],
+        "context": {
+          "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+          "previous_question": "What are the product ID, name and category of P020? Return those three columns.",
+          "previous_metric": null,
+          "filters": {},
+          "first_returned_identifiers": {
+            "product_id": "P020",
+            "product_name": "Soap Pack",
+            "product_category": "Personal Care"
+          },
+          "returned_rows": 1
+        }
+      },
+      "assessment": {
+        "first_analytical_execution_success": true,
+        "final_execution_success": true,
+        "result_values_match": true,
+        "structured_answer_fidelity": true,
+        "deterministic_filters_match": null,
+        "preferred_tool_selected": true,
+        "actual_tool": "execute_readonly_sql",
+        "semantic_review": null,
+        "numerical_answer_review": null,
+        "end_to_end_correct": null,
+        "lifecycle_verified": true,
+        "comparison_issue": null
+      },
+      "elapsed_seconds": 3.428,
+      "recorded_at_utc": "2026-12-13T14:03:27.202292+00:00"
+    }
+  ],
+  "summary": {
+    "planned": 12,
+    "attempted": 12,
+    "remaining": 0,
+    "first_analytical_execution_success": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "final_execution_success": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "result_values_match": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "structured_answer_fidelity": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "preferred_tool_selected": {
+      "numerator": 11,
+      "denominator": 12,
+      "pct": 91.67
+    },
+    "semantic_review_pending": 12,
+    "numerical_answer_review_pending": 12,
+    "end_to_end_accuracy": null,
+    "provider_or_workflow_errors": 1,
+    "correction_recovery": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "median_elapsed_seconds": 3.575,
+    "p95_elapsed_seconds_nearest_rank": 7.132,
+    "llm_requests_reported": 11,
+    "latency_note": "P95 is descriptive only for this small development sample; includes measured failed attempts."
+  },
+  "status": "AWAITING_REVIEW"
+}

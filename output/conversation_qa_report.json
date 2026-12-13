@@ -1,0 +1,528 @@
+{
+  "status": "PASS",
+  "scope": "Phase 3.10\u20133.12 development checks; not held-out evaluation",
+  "timestamp_utc": "2026-12-13T07:55:47.677314+00:00",
+  "checks": {
+    "Ordinary unknown-column error corrected exactly once": true,
+    "Correction feedback sanitized": true,
+    "Second ordinary SQL error stops correction": true,
+    "No correction beyond tool budget": true,
+    "Correction cannot switch to metadata tool": true,
+    "No retry: BLOCKED_SQL": true,
+    "No retry: BLOCKED_TABLE": true,
+    "No retry: BLOCKED_FUNCTION": true,
+    "No retry: QUERY_LIMIT": true,
+    "No retry: DATABASE_INTEGRITY": true,
+    "Scalar KPI number comes from exact structured value": true,
+    "Undefined KPI distinct from zero": true,
+    "Zero KPI remains numerical zero": true,
+    "Empty SQL result distinct from zero": true,
+    "SQL NULL distinctly rendered": true,
+    "Truncation, row order and exact paise evidence retained": true,
+    "Unsupported question cannot fabricate result": true,
+    "Context retains verified filters and metric": true,
+    "Follow-up receives bounded previous context": true,
+    "Fresh conversation does not inherit filters": true,
+    "Context from another snapshot rejected": true,
+    "Failed request does not replace previous context": true,
+    "Dynamic result reference stores identifier not financial rows": true,
+    "Prior live orchestration QA 22/22": true,
+    "Scripted correction through genuine MCP: first query fails and second reconciles": true,
+    "Scripted correction session terminated and database unchanged": true,
+    "initial_sales: genuine successful workflow": true,
+    "Initial sales exact result and grounded answer": true,
+    "Context uses actual validated filters": true,
+    "followup_margin: genuine successful workflow": true,
+    "Follow-up inherits filters and reconciles exact ratio": true,
+    "new_ranking: genuine successful workflow": true,
+    "New conversation dynamic ranking and answer table reconcile": true,
+    "Frozen source and database unchanged": true
+  },
+  "passed": 34,
+  "total": 34,
+  "not_run": 0,
+  "cases": {
+    "scripted_correction": {
+      "status": "ok",
+      "error_code": null,
+      "question": "fixture correction",
+      "tool_trace": [
+        {
+          "tool": "execute_readonly_sql",
+          "arguments": {
+            "query": "SELECT nonexistent_column FROM fact_orders"
+          },
+          "status": "error",
+          "error_code": "SQL_EXECUTION",
+          "duration_ms": 129.996
+        },
+        {
+          "tool": "execute_readonly_sql",
+          "arguments": {
+            "query": "SELECT SUM(net_sales_paise) FROM fact_orders WHERE order_status='Completed' AND region='West' AND order_date BETWEEN '2026-07-01' AND '2026-09-30'"
+          },
+          "status": "ok",
+          "error_code": null,
+          "duration_ms": 44.955
+        }
+      ],
+      "result": {
+        "status": "ok",
+        "executed_sql": "SELECT SUM(net_sales_paise) FROM fact_orders WHERE order_status='Completed' AND region='West' AND order_date BETWEEN '2026-07-01' AND '2026-09-30'",
+        "columns": [
+          "SUM(net_sales_paise)"
+        ],
+        "rows": [
+          [
+            512639556
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false,
+        "duration_ms": 2.544,
+        "error_code": null,
+        "message": null,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+      },
+      "llm_requests": 2,
+      "tool_calls": 2,
+      "latency_seconds": 0.175,
+      "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "correction_attempts": 1,
+      "argument_repair_attempts": 0,
+      "argument_diagnostics": [],
+      "provider_request_seconds": [
+        0.0,
+        0.0
+      ]
+    },
+    "initial_sales": {
+      "status": "ok",
+      "error_code": null,
+      "question": "What were completed net sales in West from July 1 to September 30, 2026?",
+      "tool_trace": [
+        {
+          "tool": "get_business_kpi",
+          "arguments": {
+            "metric_name": "completed_net_sales",
+            "start_date": "2026-07-01",
+            "end_date": "2026-09-30",
+            "region": "West"
+          },
+          "status": "ok",
+          "error_code": null,
+          "duration_ms": 42.771
+        }
+      ],
+      "result": {
+        "status": "ok",
+        "metric_id": "completed_net_sales",
+        "value": "5126395.56",
+        "unit": "INR",
+        "numerator": 512639556,
+        "denominator": null,
+        "filters": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "region": "West"
+        },
+        "executed_sql": "SELECT COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.net_sales_paise ELSE 0 END),0), NULL FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_date BETWEEN ? AND ? AND f.region = ?",
+        "parameters": [
+          "2026-07-01",
+          "2026-09-30",
+          "West"
+        ],
+        "error_code": null,
+        "message": null,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+      },
+      "llm_requests": 1,
+      "tool_calls": 1,
+      "latency_seconds": 169.749,
+      "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "correction_attempts": 0,
+      "argument_repair_attempts": 0,
+      "argument_diagnostics": [],
+      "provider_request_seconds": [
+        169.698
+      ],
+      "mcp_startup_seconds": 2.177,
+      "workflow_elapsed_seconds": 173.056,
+      "server_pid": 2764,
+      "protocol_version": "2025-11-25",
+      "server_terminated": true,
+      "database_unchanged": true,
+      "answer": {
+        "text": "Completed net sales: INR 5,126,395.56. Applied filters: start date = 2026-07-01, end date = 2026-09-30, region = West.",
+        "kind": "kpi",
+        "columns": [
+          "metric_id",
+          "value",
+          "unit"
+        ],
+        "rows": [
+          [
+            "completed_net_sales",
+            "5126395.56",
+            "INR"
+          ]
+        ],
+        "definition": {
+          "metric_id": "completed_net_sales",
+          "metric_name": "Completed net sales",
+          "aliases": [
+            "sales",
+            "revenue",
+            "net sales",
+            "total sales"
+          ],
+          "definition": "Completed order value after discounts.",
+          "formula": "SUM(net_sales_paise)/100 after Completed filter",
+          "required_tables": [
+            "fact_orders"
+          ],
+          "required_columns": [
+            "fact_orders.net_sales_paise",
+            "fact_orders.order_status"
+          ],
+          "included_statuses": [
+            "Completed"
+          ],
+          "excluded_statuses": [
+            "Cancelled",
+            "Returned"
+          ],
+          "denominator": null,
+          "unit": "INR",
+          "null_handling": "Return 0 for a valid empty slice.",
+          "supported_dimensions": [
+            "order_date",
+            "region",
+            "sales_channel",
+            "customer_segment",
+            "product_id",
+            "product_name",
+            "product_category",
+            "customer_id",
+            "discount_pct"
+          ],
+          "dimension_columns": {
+            "order_date": "fact_orders.order_date",
+            "region": "fact_orders.region",
+            "sales_channel": "fact_orders.sales_channel",
+            "customer_segment": "dim_customers.customer_segment",
+            "product_id": "fact_orders.product_id",
+            "product_name": "dim_products.product_name",
+            "product_category": "dim_products.product_category",
+            "customer_id": "fact_orders.customer_id",
+            "discount_pct": "fact_orders.discount_pct"
+          },
+          "dimension_join_paths": {
+            "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+            "product_name": "fact_orders.product_id = dim_products.product_id",
+            "product_category": "fact_orders.product_id = dim_products.product_id"
+          }
+        },
+        "filters": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "region": "West"
+        },
+        "numerator": 512639556,
+        "denominator": null,
+        "limitations": [
+          "Result uses the approved simplified analytical accounting policy."
+        ]
+      },
+      "tables_used": [
+        "dim_customers",
+        "dim_products",
+        "fact_orders"
+      ],
+      "context": {
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "previous_question": "What were completed net sales in West from July 1 to September 30, 2026?",
+        "previous_metric": "completed_net_sales",
+        "filters": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "region": "West"
+        },
+        "first_returned_identifiers": {},
+        "returned_rows": null
+      }
+    },
+    "followup_margin": {
+      "status": "ok",
+      "error_code": null,
+      "question": "What about gross margin for the same region and period?",
+      "tool_trace": [
+        {
+          "tool": "get_business_kpi",
+          "arguments": {
+            "metric_name": "gross_margin_pct",
+            "start_date": "2026-07-01",
+            "end_date": "2026-09-30",
+            "region": "West"
+          },
+          "status": "ok",
+          "error_code": null,
+          "duration_ms": 89.052
+        }
+      ],
+      "result": {
+        "status": "ok",
+        "metric_id": "gross_margin_pct",
+        "value": "16.90",
+        "unit": "percent",
+        "numerator": 86645933,
+        "denominator": 512639556,
+        "filters": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "region": "West"
+        },
+        "executed_sql": "SELECT COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.gross_profit_paise ELSE 0 END),0), COALESCE(SUM(CASE WHEN f.order_status='Completed' THEN f.net_sales_paise ELSE 0 END),0) FROM fact_orders f JOIN dim_customers c ON c.customer_id=f.customer_id JOIN dim_products p ON p.product_id=f.product_id WHERE f.order_date BETWEEN ? AND ? AND f.region = ?",
+        "parameters": [
+          "2026-07-01",
+          "2026-09-30",
+          "West"
+        ],
+        "error_code": null,
+        "message": null,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+      },
+      "llm_requests": 1,
+      "tool_calls": 1,
+      "latency_seconds": 171.343,
+      "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "correction_attempts": 0,
+      "argument_repair_attempts": 0,
+      "argument_diagnostics": [],
+      "provider_request_seconds": [
+        171.254
+      ],
+      "mcp_startup_seconds": 2.302,
+      "workflow_elapsed_seconds": 174.095,
+      "server_pid": 7644,
+      "protocol_version": "2025-11-25",
+      "server_terminated": true,
+      "database_unchanged": true,
+      "answer": {
+        "text": "Gross margin: 16.90%. Applied filters: start date = 2026-07-01, end date = 2026-09-30, region = West.",
+        "kind": "kpi",
+        "columns": [
+          "metric_id",
+          "value",
+          "unit"
+        ],
+        "rows": [
+          [
+            "gross_margin_pct",
+            "16.90",
+            "percent"
+          ]
+        ],
+        "definition": {
+          "metric_id": "gross_margin_pct",
+          "metric_name": "Gross margin",
+          "aliases": [
+            "profit margin",
+            "gross margin"
+          ],
+          "definition": "Weighted completed gross profit relative to completed net sales.",
+          "formula": "100*SUM(gross_profit_paise)/SUM(net_sales_paise)",
+          "required_tables": [
+            "fact_orders"
+          ],
+          "required_columns": [
+            "fact_orders.gross_profit_paise",
+            "fact_orders.net_sales_paise",
+            "fact_orders.order_status"
+          ],
+          "included_statuses": [
+            "Completed"
+          ],
+          "excluded_statuses": [
+            "Cancelled",
+            "Returned"
+          ],
+          "denominator": "Completed net sales in paise",
+          "unit": "percent",
+          "null_handling": "Return null for zero denominator.",
+          "supported_dimensions": [
+            "order_date",
+            "region",
+            "sales_channel",
+            "customer_segment",
+            "product_id",
+            "product_name",
+            "product_category",
+            "customer_id",
+            "discount_pct"
+          ],
+          "dimension_columns": {
+            "order_date": "fact_orders.order_date",
+            "region": "fact_orders.region",
+            "sales_channel": "fact_orders.sales_channel",
+            "customer_segment": "dim_customers.customer_segment",
+            "product_id": "fact_orders.product_id",
+            "product_name": "dim_products.product_name",
+            "product_category": "dim_products.product_category",
+            "customer_id": "fact_orders.customer_id",
+            "discount_pct": "fact_orders.discount_pct"
+          },
+          "dimension_join_paths": {
+            "customer_segment": "fact_orders.customer_id = dim_customers.customer_id",
+            "product_name": "fact_orders.product_id = dim_products.product_id",
+            "product_category": "fact_orders.product_id = dim_products.product_id"
+          }
+        },
+        "filters": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "region": "West"
+        },
+        "numerator": 86645933,
+        "denominator": 512639556,
+        "limitations": [
+          "Result uses the approved simplified analytical accounting policy."
+        ]
+      },
+      "tables_used": [
+        "dim_customers",
+        "dim_products",
+        "fact_orders"
+      ],
+      "context": {
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "previous_question": "What about gross margin for the same region and period?",
+        "previous_metric": "gross_margin_pct",
+        "filters": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30",
+          "region": "West"
+        },
+        "first_returned_identifiers": {},
+        "returned_rows": null
+      }
+    },
+    "new_ranking": {
+      "status": "ok",
+      "error_code": null,
+      "question": "Which five product IDs generated the highest completed gross profit in West across all available dates? Return exactly two columns: product_id and total gross profit in integer paise, ranked descending by profit, then ascending product_id for ties.",
+      "tool_trace": [
+        {
+          "tool": "execute_readonly_sql",
+          "arguments": {
+            "query": "SELECT product_id, SUM(gross_profit_paise) AS total_gross_profit_paise FROM fact_orders WHERE region = 'West' AND order_status = 'Completed' GROUP BY product_id ORDER BY total_gross_profit_paise DESC, product_id ASC LIMIT 5"
+          },
+          "status": "ok",
+          "error_code": null,
+          "duration_ms": 292.612
+        }
+      ],
+      "result": {
+        "status": "ok",
+        "executed_sql": "SELECT product_id, SUM(gross_profit_paise) AS total_gross_profit_paise FROM fact_orders WHERE region = 'West' AND order_status = 'Completed' GROUP BY product_id ORDER BY total_gross_profit_paise DESC, product_id ASC LIMIT 5",
+        "columns": [
+          "product_id",
+          "total_gross_profit_paise"
+        ],
+        "rows": [
+          [
+            "P012",
+            51057261
+          ],
+          [
+            "P019",
+            46320718
+          ],
+          [
+            "P015",
+            39270491
+          ],
+          [
+            "P016",
+            36923159
+          ],
+          [
+            "P007",
+            36584395
+          ]
+        ],
+        "row_count": 5,
+        "truncated": false,
+        "duration_ms": 14.969,
+        "error_code": null,
+        "message": null,
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7"
+      },
+      "llm_requests": 1,
+      "tool_calls": 1,
+      "latency_seconds": 170.106,
+      "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+      "correction_attempts": 0,
+      "argument_repair_attempts": 0,
+      "argument_diagnostics": [],
+      "provider_request_seconds": [
+        169.813
+      ],
+      "mcp_startup_seconds": 4.936,
+      "workflow_elapsed_seconds": 175.52,
+      "server_pid": 4912,
+      "protocol_version": "2025-11-25",
+      "server_terminated": true,
+      "database_unchanged": true,
+      "answer": {
+        "text": "The query returned 5 rows. product_id: P012, total_gross_profit_paise: 51057261 paise (INR 510,572.61); product_id: P019, total_gross_profit_paise: 46320718 paise (INR 463,207.18); product_id: P015, total_gross_profit_paise: 39270491 paise (INR 392,704.91); product_id: P016, total_gross_profit_paise: 36923159 paise (INR 369,231.59); product_id: P007, total_gross_profit_paise: 36584395 paise (INR 365,843.95).",
+        "kind": "table",
+        "columns": [
+          "product_id",
+          "total_gross_profit_paise"
+        ],
+        "rows": [
+          [
+            "P012",
+            51057261
+          ],
+          [
+            "P019",
+            46320718
+          ],
+          [
+            "P015",
+            39270491
+          ],
+          [
+            "P016",
+            36923159
+          ],
+          [
+            "P007",
+            36584395
+          ]
+        ],
+        "row_count": 5,
+        "truncated": false,
+        "limitations": [
+          "Custom SQL result: review the executed SQL for metric definitions, joins, dates and filters. Execution success alone does not establish business-semantic accuracy."
+        ]
+      },
+      "tables_used": [
+        "fact_orders"
+      ],
+      "context": {
+        "database_sha256": "ef93d5d1a6252171e7477651ab1eca618e610f68cbb59b18cc19d4c214eb57d7",
+        "previous_question": "Which five product IDs generated the highest completed gross profit in West across all available dates? Return exactly two columns: product_id and total gross profit in integer paise, ranked descending by profit, then ascending product_id for ties.",
+        "previous_metric": null,
+        "filters": {},
+        "first_returned_identifiers": {
+          "product_id": "P012"
+        },
+        "returned_rows": 5
+      }
+    }
+  },
+  "errors": null
+}
